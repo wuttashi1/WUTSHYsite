@@ -96,7 +96,7 @@ The homepage includes Beat loops (Google Drive), Telegram and Instagram cards. E
 
 Under **Admin → Settings → Homepage videos**, enable the section, add YouTube/Shorts links, set titles and formats, reorder or remove entries, then **Save all settings**. Auto format recognizes Shorts; use the 9:16 override for vertical watch links. Existing featured videos remain available until the list is edited. An empty saved list hides the carousel.
 
-Cards rotate every five seconds, pause on hover/focus or playback, and support swipe, keyboard arrows and a video selector. Manual navigation pauses rotation; use Resume rotation to restart. Reduced-motion preferences disable automatic rotation and transitions. Only nearby thumbnails and the selected player are mounted. Settings use the existing `featured_video` JSON row; no database migration is required.
+The glass rail on the right cycles cards every 1.8 seconds while hovered when automatic rotation is enabled. Leaving the rail or starting playback stops rotation. Click the rail, scroll over it, swipe the cards, or use keyboard arrows to navigate. Full-bleed thumbnails preserve the landscape/portrait card format; playback keeps the original aspect ratio. Captions and the bottom toolbar are intentionally hidden; titles remain available to screen readers. Reduced-motion preferences disable automatic rotation and transitions. Only nearby thumbnails and the selected player are mounted. Settings use the existing `featured_video` JSON row; no database migration is required.
 
 ## YouTube Beats integration
 
