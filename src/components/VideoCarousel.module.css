@@ -1,16 +1,23 @@
 .section { overflow: hidden; background: #fff; color: #111; padding: 48px 0 64px; }
-.stage { position: relative; height: 430px; perspective: 1200px; touch-action: pan-y; }
-.card { position: absolute; top: 50%; left: 50%; margin-top: -180px; height: 360px; border: 1px solid #00000010; border-radius: 24px; background: #111; color: white; overflow: hidden; box-shadow: 0 16px 40px #00000018; transition: transform 650ms cubic-bezier(.22,1,.36,1), opacity 500ms; }
+.gallery { position: relative; padding-right: 80px; }
+.gallery::before { content: ""; position: absolute; inset: 12% 15%; background: radial-gradient(ellipse at 25% 40%, #e9deff80, transparent 60%), radial-gradient(ellipse at 80% 65%, #d5f8f780, transparent 60%); filter: blur(40px); pointer-events: none; }
+.stage { position: relative; height: 480px; perspective: 1400px; touch-action: pan-y; }
+.card { position: absolute; top: 50%; left: 50%; margin-top: -180px; height: 360px; border-radius: 24px; background: #e9e9ed; color: white; overflow: hidden; box-shadow: 0 25px 40px -18px #24213555, 0 7px 14px -8px #24213530; transition: transform 850ms cubic-bezier(.22,1,.36,1), opacity 650ms; }
 .landscape { width: 640px; }
 .portrait { width: 202.5px; }
-.preview { position: relative; width: 100%; height: 100%; cursor: pointer; text-align: left; }
-.preview img { width: 100%; height: 100%; object-fit: contain; }
-.preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, #000d); pointer-events: none; }
-.play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fffffff2; color: #111; z-index: 1; }
-.caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; font-size: 18px; font-weight: 600; z-index: 1; overflow-wrap: anywhere; }
-.control { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid #0000001a; border-radius: 50%; background: white; cursor: pointer; }
-.control:hover { background: #f5f5f5; }
-.control:disabled { opacity: .3; cursor: default; }
-.preview:focus-visible, .control:focus-visible { outline: 3px solid #a3a3a3; outline-offset: -4px; }
-@media (max-width: 767px) { .stage { height: 350px; perspective: 800px; } .card { height: 300px; margin-top: -150px; } .portrait { width: 168.75px; } .landscape { width: 78vw; height: calc(78vw * 9 / 16); margin-top: calc(-78vw * 9 / 32); } .caption { padding: 12px; font-size: 14px; } .play { width: 48px; height: 48px; } }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+.preview { position: relative; display: block; width: 100%; height: 100%; cursor: pointer; }
+.preview img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+.preview::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(125deg, #ffffff25, transparent 35%, transparent 70%, #ffffff12); box-shadow: inset 0 1px 0 #ffffff60; pointer-events: none; }
+.card[data-current="true"] .preview:hover img { transform: scale(1.035); }
+.play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 60px; height: 60px; padding-left: 3px; border-radius: 50%; background: #ffffffb8; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 #fff, 0 4px 20px #0002; color: #111; z-index: 1; transition: background 200ms, scale 200ms; }
+.preview:hover .play { background: #fffffff0; scale: 1.07; }
+.rail { position: absolute; z-index: 20; right: 4px; top: 50%; transform: translateY(-50%); width: 62px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; border-radius: 34px; border: 1px solid #fff; color: #777882; background: linear-gradient(125deg, #ffffffc9, #eff0f666 55%, #ffffffb3); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); box-shadow: inset 1px 1px 2px #fff, inset -1px -1px 2px #ffffff90, 0 12px 32px #39334f12, 0 0 0 1px #22222206; cursor: pointer; transition: box-shadow 350ms, background 350ms; touch-action: pan-y; }
+.rail:hover { background: linear-gradient(125deg, #fff, #e9e4ff99 55%, #dcf7f499); box-shadow: inset 1px 1px 2px #fff, 0 15px 35px #71638b25; }
+.railTrack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.tick, .tickActive { display: block; width: 14px; height: 3px; border-radius: 4px; background: #a5a5b14d; transition: width 650ms, background 650ms, box-shadow 650ms; }
+.tickActive { width: 28px; background: #777384; box-shadow: 0 0 12px #bcafff80; }
+.close { position: absolute; top: 12px; right: 12px; z-index: 20; display: grid; place-items: center; width: 36px; height: 36px; background: #ffffffd9; color: #111; border-radius: 50%; cursor: pointer; backdrop-filter: blur(16px); }
+.preview:focus-visible, .rail:focus-visible, .close:focus-visible { outline: 3px solid #8c86ae; outline-offset: -4px; }
+@media (max-width: 900px) { .landscape { width: min(640px, 68vw); height: calc(min(640px, 68vw) * 9 / 16); margin-top: calc(min(640px, 68vw) * -9 / 32); } }
+@media (max-width: 767px) { .section { padding: 36px 0; } .gallery { padding-right: 42px; } .stage { height: 380px; perspective: 1000px; } .card { border-radius: 20px; } .portrait { width: 180px; height: 320px; margin-top: -160px; } .landscape { width: 72vw; height: calc(72vw * 9 / 16); margin-top: calc(-72vw * 9 / 32); } .play { width: 48px; height: 48px; } .rail { right: -6px; width: 44px; height: 180px; gap: 18px; } .tickActive { width: 20px; } .tick { width: 10px; } }
+@media (prefers-reduced-motion: reduce) { .card, .preview img, .play, .rail, .tick, .tickActive { transition: none; } .preview:hover img { transform: none; } }
