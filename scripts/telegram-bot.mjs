@@ -4,6 +4,7 @@
  * Requires SUPABASE_SERVICE_ROLE_KEY in .env.local
  */
 
+import { saveChannelCard } from "./channel-card.mjs";
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
@@ -325,9 +326,18 @@ async function poll() {
     for (const update of res.result || []) {
       const post = update.channel_post || update.edited_channel_post;
       if (post?.chat?.username?.toLowerCase() === "wutshy" && Number.isSafeInteger(post.message_id)) {
+        await saveChannelCard(supabase, post, post.message_id, downloadTelegramFile);
         const key = "wutshy-channel-" + String(post.message_id).padStart(12, "0");
         const { error } = await supabase.from("wutshy_settings").upsert({ key, value: post.message_id });
         if (error) throw error;
+      }
+      const message = update.message;
+      const origin = message?.forward_origin;
+      if (message?.chat.type === "private" && isAuthorized(message.chat.id)
+          && origin?.type === "channel" && origin.chat.username?.toLowerCase() === "wutshy") {
+        await saveChannelCard(supabase, message, origin.message_id, downloadTelegramFile);
+        offset = update.update_id + 1;
+        continue;
       }
       offset = update.update_id + 1;
       if (update.message) {

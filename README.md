@@ -107,3 +107,8 @@ YouTube keys are AES-256-GCM encrypted with a purpose-specific key derived from 
 The `/beats/youtube` tab loads every page of the channel uploads playlist. Public visits trigger refresh after 15 minutes; concurrent refreshes share a database claim. Manual refresh is limited to once per minute. Failures preserve the last complete catalog. Public videos are displayed in batches of 24 with search and one active player. Before key setup, the page links to the channel without claiming to show a synced catalog. Provider outages, quotas, deletion and embedding restrictions remain subject to YouTube.
 
 The visualizer and oscilloscope now live under `/admin/visualizer`, protected by the existing site-admin role. Legacy studio URLs redirect to admin routes; ordinary users can no longer request or use visualizer access. Existing local projects keep their IDs and storage database.
+
+The Telegram homepage feed shows the three newest imported posts. Run the existing
+`npm run dev:bot` worker continuously with channel updates enabled in Telegram.
+To import older posts, forward the originals from @wutshy to the bot in its
+authorized private chat. A stored message ID alone contains no text or media.

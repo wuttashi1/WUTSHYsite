@@ -20,7 +20,7 @@ export function VideoCarousel({ videos, title, subtitle, autoRotate = true }: { 
   const gesture = useRef<{ x: number; y: number } | null>(null);
   const dragged = useRef(false);
   const helpId = useId();
-  const wheelTime = useRef(0);
+  const rail = useRef<HTMLButtonElement>(null);
   const count = videos.length;
   const rotating = autoRotate && !playing && hovered && !reducedMotion && visible && foreground && count > 1;
   useEffect(() => {
@@ -35,6 +35,31 @@ export function VideoCarousel({ videos, title, subtitle, autoRotate = true }: { 
     const timer = setInterval(() => setActive(i => (i + 1) % count), 1800);
     return () => clearInterval(timer);
   }, [rotating, count]);
+  useEffect(() => {
+    const button = rail.current;
+    if (!button || count < 2) return;
+    let lastStep = -Infinity;
+    let distance = 0;
+    let lastEvent = -Infinity;
+    function scrollVideos(event: WheelEvent) {
+      if (event.ctrlKey) return;
+      event.preventDefault();
+      const now = performance.now();
+      if (now - lastStep < 700) return;
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (now - lastEvent > 180 || Math.sign(delta) !== Math.sign(distance)) distance = 0;
+      lastEvent = now;
+      distance += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+      if (Math.abs(distance) < 8) return;
+      const direction = Math.sign(distance);
+      distance = 0;
+      lastStep = now;
+      setActive(index => (index + direction + count) % count);
+      setPlaying(false);
+    }
+    button.addEventListener("wheel", scrollVideos, { passive: false });
+    return () => button.removeEventListener("wheel", scrollVideos);
+  }, [count]);
   function select(index: number) { setActive((index + count) % count); setPlaying(false); }
   if (!count) return null;
   return <section ref={root} className={styles.section} aria-label={title || t("Videos")} aria-roledescription="carousel"
@@ -65,10 +90,9 @@ export function VideoCarousel({ videos, title, subtitle, autoRotate = true }: { 
           </div>;
         })}
       </div>
-      {count > 1 && <button type="button" className={styles.rail} aria-label={t("Next video")} aria-describedby={helpId}
+      {count > 1 && <button ref={rail} type="button" className={styles.rail} aria-label={t("Next video")} aria-describedby={helpId}
         onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }} onPointerLeave={() => setHovered(false)}
-        onClick={() => select(active + 1)}
-        onWheel={e => { if (Math.abs(e.deltaY) < 8 || Date.now() - wheelTime.current < 700) return; wheelTime.current = Date.now(); select(active + (e.deltaY > 0 ? 1 : -1)); }}>
+        onClick={() => select(active + 1)}>
         <span className={styles.railTrack} aria-hidden="true">{Array.from({ length: Math.min(count, 9) }, (_, i) => <span key={i} className={i === active % Math.min(count, 9) ? styles.tickActive : styles.tick} />)}</span>
         <ChevronDown size={18} aria-hidden="true" />
       </button>}
