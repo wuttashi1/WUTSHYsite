@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { privateDb } from "@/lib/contact-server";
-import { TelegramPost } from "./TelegramPost";
+import { TelegramPost, type PostCard } from "./TelegramPost";
 import { isSupabaseConfigured } from "@/lib/config";
 import { createClient } from "@/lib/supabase/server";
 
@@ -54,8 +54,30 @@ async function latestPosts() {
   return [...new Set([...known, ...discovered])].sort((a, b) => b - a).slice(0, 3);
 }
 
+async function latestCards(): Promise<PostCard[]> {
+  if (!isSupabaseConfigured()) return [];
+  const db = await createClient();
+  const { data } = await db.from("wutshy_settings").select("value")
+    .like("key", "wutshy-card-%").order("key", { ascending: false }).limit(32);
+  const groups = new Map<string, PostCard>();
+  for (const row of [...(data ?? [])].reverse()) {
+    const card = row.value as PostCard;
+    if (!card || !Number.isSafeInteger(card.id) || !Array.isArray(card.assets)) continue;
+    if (!card.title && !card.text && !card.assets.length) continue;
+    const key = card.album ? "album:" + card.album : String(card.id);
+    const previous = groups.get(key);
+    groups.set(key, previous ? {
+      ...previous,
+      text: [previous.text, card.text].filter(Boolean).join("\n\n"),
+      assets: [...previous.assets, ...card.assets],
+    } : card);
+  }
+  return [...groups.values()].reverse().slice(0, 3);
+}
+
 export async function TelegramUpdates() {
-  const posts = await latestPosts();
+  const posts = await latestCards();
+  const olderLinks = posts.length ? [] : await latestPosts();
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 md:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -63,11 +85,11 @@ export async function TelegramUpdates() {
         <a className="underline underline-offset-4" href={channel} target="_blank" rel="noreferrer">@wutshy ↗</a>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
-        {posts.map(id => (
-          <article key={id} className="min-w-0 rounded-2xl border border-black/10 p-3">
-            <TelegramPost id={id} />
-            <a href={`${channel}/${id}`} target="_blank" rel="noreferrer" className="text-sm underline">@wutshy / {id} ↗</a>
-          </article>
+        {posts.map(card => <TelegramPost card={card} key={card.id} />)}
+        {olderLinks.map(id => (
+          <a key={id} href={`${channel}/${id}`} className="rounded-2xl border border-black/10 p-4 underline underline-offset-4">
+            Публикация №{id} в Telegram ↗
+          </a>
         ))}
       </div>
     </section>
