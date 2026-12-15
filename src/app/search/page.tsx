@@ -26,9 +26,9 @@ export default async function SearchPage({ searchParams }: Props) {
   const total = works.length + kits.length;
 
   return (
-    <section className="py-16 pb-28 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <SectionHeader
+    <section className="music-page">
+      <div className="music-wrap">
+        <SectionHeader pageTitle
           label="Search"
           title={query ? `Results for “${query}”` : "Search"}
           subtitle={
@@ -39,7 +39,7 @@ export default async function SearchPage({ searchParams }: Props) {
         />
 
         {query && total === 0 && (
-          <p className="mt-8 text-black/40"><T>
+          <p className="mt-8 text-muted"><T>
             Nothing matched your search. Try a different keyword.
           </T></p>
         )}
@@ -47,7 +47,7 @@ export default async function SearchPage({ searchParams }: Props) {
         {beats.length > 0 && (
           <div className="mt-10">
             <h2 className="mb-4 text-lg font-bold"><T>Beats & Mixing</T></h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="music-grid">
               {beats.map((work, i) => (
                 <WorkCard key={work.id} work={work} index={i} queue={beats} />
               ))}
@@ -58,7 +58,7 @@ export default async function SearchPage({ searchParams }: Props) {
         {placements.length > 0 && (
           <div className="mt-12">
             <h2 className="mb-4 text-lg font-bold"><T>Placements</T></h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="music-grid release-grid">
               {placements.map((work, i) => (
                 <PlacementCard
                   key={work.id}
@@ -74,7 +74,7 @@ export default async function SearchPage({ searchParams }: Props) {
         {kits.length > 0 && (
           <div className="mt-12">
             <h2 className="mb-4 text-lg font-bold"><T>Drum Kits</T></h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="music-grid kit-grid">
               {kits.map((kit, i) => (
                 <DrumKitCard key={kit.id} kit={kit} index={i} />
               ))}

@@ -18,8 +18,8 @@ export function ContactForm({ area, profile, dark = false }: { area: "music" | "
     } catch { setStatus("Could not send. Please use email directly."); } finally { setPending(false); }
   }
   if (!profile.form_enabled) return null;
-  const field = `mt-2 w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-violet-400 ${dark ? "border-white/15 bg-white/5 text-white" : "border-black/15 bg-white text-black"}`;
-  return <div className={`mt-6 w-full rounded-2xl border ${dark ? "border-white/15 bg-white/[.03]" : "border-black/10 bg-black/[.02]"}`}>
+  const field = `mt-2 w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-violet-400 ${dark ? "border-white/15 bg-white/5 text-white" : "border-line bg-canvas text-ink"}`;
+  return <div className={`mt-6 w-full rounded-2xl border ${dark ? "border-white/15 bg-white/[.03]" : "border-line bg-soft"}`}>
     <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="flex w-full items-center gap-3 p-5 text-left text-sm font-semibold"><Mail size={17} /><T>Write to me</T><ChevronDown size={17} className={`ml-auto transition-transform ${open ? "rotate-180" : ""}`} /></button>
     <div id={id} hidden={!open} className="px-5 pb-5">
       <form onSubmit={submit} className="space-y-4">

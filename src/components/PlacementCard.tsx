@@ -20,7 +20,6 @@ interface PlacementCardProps {
 export function PlacementCard({ work, index = 0, queue }: PlacementCardProps) {
   const { hoverProps } = useHoverSound();
   const { isCurrent, isPlaying } = usePlayer();
-  const bgColor = work.accent_color || "#facc15";
   const track = workToTrack(work);
   const playerQueue = queue?.map(workToTrack);
   const active = isCurrent(work.id) && isPlaying;
@@ -30,13 +29,12 @@ export function PlacementCard({ work, index = 0, queue }: PlacementCardProps) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group overflow-hidden rounded-3xl card-hover"
-      style={{ backgroundColor: bgColor }}
+      transition={{ duration: 0.5, delay: (index % 4) * 0.045 }}
+      className="music-card group overflow-hidden"
       {...hoverProps}
     >
-      <Link href={`/beats/${work.id}`} className="block">
-        <div className="relative aspect-square overflow-hidden">
+      <div className="relative aspect-square overflow-hidden">
+        <Link href={`/beats/${work.id}`} className="block h-full">
           <AnimatedCover
             trackId={work.id}
             coverUrl={work.cover_url}
@@ -45,47 +43,46 @@ export function PlacementCard({ work, index = 0, queue }: PlacementCardProps) {
             fallbackChar={work.title.charAt(0).toUpperCase()}
             className="h-full w-full transition-transform duration-500 group-hover:scale-105"
           />
-          <span className="absolute bottom-3 left-3 rounded-full bg-black/80 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white"><T>
-            Placement
-          </T></span>
+        </Link>
+        <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white"><T>
+          Placement
+        </T></span>
+        {work.audio_url && (
+          <div className="absolute bottom-3 right-3">
+            <PlayButton track={track} queue={playerQueue} size="lg" />
+          </div>
+        )}
 
-          {work.audio_url && (
-            <div className="absolute bottom-3 right-3 opacity-0 transition-all duration-300 group-hover:opacity-100">
-              <PlayButton track={track} queue={playerQueue} size="lg" />
-            </div>
-          )}
-
-          {active && (
-            <div className="absolute right-3 top-3 flex items-end gap-0.5">
-              {[0, 1, 2].map((i) => (
-                <motion.span
-                  key={i}
-                  className="w-1 rounded-full bg-black"
-                  animate={{ height: [4, 14, 4] }}
-                  transition={{
-                    duration: 0.8,
-                    repeat: Infinity,
-                    delay: i * 0.15,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      </Link>
+        {active && (
+          <div className="pointer-events-none absolute right-3 top-3 flex items-end gap-0.5">
+            {[0, 1, 2].map((i) => (
+              <motion.span
+                key={i}
+                className="w-1 rounded-full bg-brand"
+                animate={{ height: [4, 14, 4] }}
+                transition={{
+                  duration: 0.8,
+                  repeat: Infinity,
+                  delay: i * 0.15,
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
       <div className="p-4">
         <Link href={`/beats/${work.id}`}>
-          <h3 className="font-bold text-black transition-opacity hover:opacity-70">
+          <h3 className="font-bold text-ink transition-opacity hover:opacity-70">
             <T>{work.title}</T>
           </h3>
         </Link>
         {work.artist && (
-          <p className="mt-0.5 text-sm font-medium text-black/70">
+          <p className="mt-0.5 text-sm font-medium text-muted">
             <T>{work.artist}</T>
           </p>
         )}
         {work.description && (
-          <p className="mt-1 text-sm text-black/60"><T>{work.description}</T></p>
+          <p className="mt-1 text-sm text-muted"><T>{work.description}</T></p>
         )}
       </div>
     </motion.article>

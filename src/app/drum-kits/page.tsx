@@ -15,20 +15,20 @@ export default async function DrumKitsPage() {
   ]);
 
   return (
-    <section className="py-16 pb-28 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <SectionHeader
+    <section className="music-page">
+      <div className="music-wrap">
+        <SectionHeader pageTitle
           title={settings.content.pages.drum_kits.title}
           subtitle={settings.content.pages.drum_kits.subtitle}
         />
         {kits.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="music-grid kit-grid">
             {kits.map((kit, i) => (
               <DrumKitCard key={kit.id} kit={kit} index={i} />
             ))}
           </div>
         ) : (
-          <p className="text-black/40"><T>No drum kits yet. Check back soon.</T></p>
+          <p className="text-muted"><T>No drum kits yet. Check back soon.</T></p>
         )}
       </div>
     </section>

@@ -7,6 +7,7 @@ import { useLocale } from "@/components/LocaleProvider";
 import { carouselOffset, parseYoutube, type HomeVideo } from "@/lib/home-videos";
 import { SectionHeader } from "@/components/SectionHeader";
 import styles from "./VideoCarousel.module.css";
+import { YoutubeThumbnail } from "./YoutubeThumbnail";
 
 export function VideoCarousel({ videos, title, subtitle, autoRotate = true }: { videos: HomeVideo[]; title: string; subtitle: string; autoRotate?: boolean }) {
   const { t } = useLocale();
@@ -62,9 +63,9 @@ export function VideoCarousel({ videos, title, subtitle, autoRotate = true }: { 
   }, [count]);
   function select(index: number) { setActive((index + count) % count); setPlaying(false); }
   if (!count) return null;
-  return <section ref={root} className={styles.section} aria-label={title || t("Videos")} aria-roledescription="carousel"
+  return <section ref={root} className={`music-section ${styles.section}`} aria-label={title || t("Videos")} aria-roledescription="carousel"
     onKeyDown={e => { if ((e.target as HTMLElement).tagName === "SELECT") return; if (e.key === "ArrowLeft") { e.preventDefault(); select(active - 1); } if (e.key === "ArrowRight") { e.preventDefault(); select(active + 1); } if (e.key === "Escape") setPlaying(false); }}>
-    <div className="mx-auto max-w-7xl px-4 md:px-6">
+    <div className="music-wrap">
       <SectionHeader title={title || "Videos"} subtitle={subtitle || "Watch the latest from WUTSHY"} />
       <div className={styles.gallery}>
       <div className={styles.stage} onPointerDown={e => { gesture.current = { x: e.clientX, y: e.clientY }; dragged.current = false; }}
@@ -79,10 +80,11 @@ export function VideoCarousel({ videos, title, subtitle, autoRotate = true }: { 
           return <div key={`${video.id}-${index}`} className={`${styles.card} ${portrait ? styles.portrait : styles.landscape}`} data-current={current} style={{ transform: `translateX(calc(-50% + ${offset} * min(34vw, 390px))) translateZ(${-Math.abs(offset) * 180}px) rotateY(${offset * -22}deg)`, zIndex: 10 - Math.abs(offset), opacity: Math.abs(offset) === 2 ? 0.55 : 1 }}>
             {current && playing ? <iframe src={`https://www.youtube-nocookie.com/embed/${parsed.id}?autoplay=1&rel=0&playsinline=1`} title={video.title || t("Video")} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="h-full w-full" /> :
               <button type="button" tabIndex={current ? 0 : -1} className={styles.preview} aria-label={`${t(current ? "Play video" : "Select video")}: ${video.title || index + 1}`} onClick={() => { if (current) { setPlaying(true); } else select(index); }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`https://i.ytimg.com/vi/${parsed.id}/maxresdefault.jpg`} alt="" loading="lazy" decoding="async" draggable={false}
-                  onLoad={e => { if (e.currentTarget.naturalWidth < 200 && !e.currentTarget.src.endsWith("/mqdefault.jpg")) e.currentTarget.src = `https://i.ytimg.com/vi/${parsed.id}/mqdefault.jpg`; }}
-                  onError={e => { if (!e.currentTarget.src.endsWith("/mqdefault.jpg")) e.currentTarget.src = `https://i.ytimg.com/vi/${parsed.id}/mqdefault.jpg`; }} />
+                <span className={styles.fallback} aria-hidden="true">
+                  <span>WUTSHY</span>
+                  <span>{video.title || t("Video")}</span>
+                </span>
+                <YoutubeThumbnail id={parsed.id} highRes />
                 {current && <span className={styles.play}><Play fill="currentColor" size={24} /></span>}
 
               </button>}

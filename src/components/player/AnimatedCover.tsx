@@ -15,6 +15,7 @@ interface AnimatedCoverProps {
   fallbackChar?: string;
   className?: string;
   rounded?: string;
+  sizes?: string;
 }
 
 export function AnimatedCover({
@@ -25,6 +26,7 @@ export function AnimatedCover({
   fallbackChar = "W",
   className = "",
   rounded = "",
+  sizes = "(max-width: 700px) 100vw, (max-width: 1023px) 50vw, 390px",
 }: AnimatedCoverProps) {
   const { isCurrent, isPlaying } = usePlayer();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -50,6 +52,7 @@ export function AnimatedCover({
           src={coverUrl}
           alt={alt}
           fill
+          sizes={sizes}
           className={`object-cover transition-opacity duration-500 ${
             active && hasVideo ? "opacity-0" : "opacity-100"
           }`}

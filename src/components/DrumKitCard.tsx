@@ -28,13 +28,14 @@ export function DrumKitCard({ kit, index = 0 }: DrumKitCardProps) {
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col overflow-hidden rounded-3xl bg-[#1a1a1a] text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/20"
+      transition={{ duration: 0.5, delay: (index % 4) * 0.045, ease: [0.22, 1, 0.36, 1] }}
+      className="music-card group overflow-hidden kit-card flex flex-col"
       {...hoverProps}
     >
       <div className="flex gap-4 p-5">
         <div className="relative h-20 w-20 shrink-0">
           <AnimatedCover
+            sizes="80px"
             trackId={kit.tracks?.[0]?.id}
             coverUrl={kit.cover_url}
             coverVideoUrl={kit.cover_video_url}
@@ -45,10 +46,10 @@ export function DrumKitCard({ kit, index = 0 }: DrumKitCardProps) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="truncate font-bold"><T>{kit.title}</T></h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-bold break-words"><T>{kit.title}</T></h3>
             {kit.is_new && (
-              <span className="shrink-0 rounded-full bg-[#4ade80] px-2 py-0.5 text-[10px] font-bold text-black"><T>
+              <span className="shrink-0 new-label"><T>
                 NEW
               </T></span>
             )}
@@ -59,7 +60,7 @@ export function DrumKitCard({ kit, index = 0 }: DrumKitCardProps) {
               {kit.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-white/60"
+                  className="music-chip"
                 >
                   <T>{tag}</T>
                 </span>
@@ -70,17 +71,17 @@ export function DrumKitCard({ kit, index = 0 }: DrumKitCardProps) {
       </div>
 
       {kit.tracks && kit.tracks.length > 0 && (
-        <div className="border-t border-white/5 px-3 py-2">
+        <div className="border-t border-line px-3 py-2">
           {kit.tracks.slice(0, 3).map((track, i) => {
             const active = isCurrent(track.id) && isPlaying;
             return (
               <div
                 key={track.id}
                 className={`flex items-center gap-3 rounded-xl px-2 py-1.5 text-sm transition-colors ${
-                  active ? "bg-white/5 text-white" : "text-white/60 hover:bg-white/5"
+                  active ? "bg-soft text-ink" : "text-muted hover:bg-soft"
                 }`}
               >
-                <span className="w-4 text-xs text-white/30">{i + 1}</span>
+                <span className="w-4 text-xs text-muted">{i + 1}</span>
                 {track.audio_url ? (
                   <PlayButton
                     track={kitTrackToTrack(track, kit)}
@@ -91,7 +92,7 @@ export function DrumKitCard({ kit, index = 0 }: DrumKitCardProps) {
                   <span className="h-8 w-8" />
                 )}
                 <span className="flex-1 truncate"><T>{track.title}</T></span>
-                <span className="text-xs text-white/30">
+                <span className="text-xs text-muted">
                   <T>{formatDuration(track.duration_seconds)}</T>
                 </span>
               </div>
@@ -100,11 +101,11 @@ export function DrumKitCard({ kit, index = 0 }: DrumKitCardProps) {
         </div>
       )}
 
-      <div className="mt-auto flex items-center justify-between border-t border-white/5 px-5 py-4">
+      <div className="mt-auto flex items-center justify-between border-t border-line px-5 py-4">
         <span className="font-bold"><T>{formatPrice(kit.price, kit.currency)}</T></span>
         <Link
           href={`/drum-kits/${kit.id}`}
-          className="rounded-full bg-white px-5 py-2 text-sm font-medium text-black transition-colors hover:bg-white/90"
+          className="music-button"
           {...hoverProps}
         ><T>
           View

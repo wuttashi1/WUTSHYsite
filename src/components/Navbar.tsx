@@ -70,7 +70,7 @@ export function Navbar() {
             >
               <T>{link.label}</T>
               {link.badge && (
-                <span className="ml-1.5 rounded-full bg-[#4ade80] px-1.5 py-0.5 text-[10px] font-bold text-black">
+                <span className="ml-1.5 new-label">
                   <T>{link.badge}</T>
                 </span>
               )}
@@ -142,7 +142,7 @@ export function Navbar() {
                 >
                   <T>{link.label}</T>
                   {link.badge && (
-                    <span className="ml-1.5 rounded-full bg-[#4ade80] px-1.5 py-0.5 text-[10px] font-bold text-black">
+                    <span className="ml-1.5 new-label">
                       <T>{link.badge}</T>
                     </span>
                   )}

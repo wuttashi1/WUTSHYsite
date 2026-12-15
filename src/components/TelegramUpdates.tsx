@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { unstable_cache } from "next/cache";
 import { privateDb } from "@/lib/contact-server";
 import { TelegramPost, type PostCard } from "./TelegramPost";
@@ -79,16 +80,16 @@ export async function TelegramUpdates() {
   const posts = await latestCards();
   const olderLinks = posts.length ? [] : await latestPosts();
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 md:px-6">
+    <section className="music-wrap music-section">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-3xl font-bold">Telegram</h2>
-        <a className="underline underline-offset-4" href={channel} target="_blank" rel="noreferrer">@wutshy ↗</a>
+        <h2 className="music-title">Telegram</h2>
+        <a className="inline-flex items-center gap-1 music-link" href={channel} target="_blank" rel="noreferrer">@wutshy <ArrowUpRight size={16} aria-hidden /></a>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         {posts.map(card => <TelegramPost card={card} key={card.id} />)}
         {olderLinks.map(id => (
-          <a key={id} href={`${channel}/${id}`} className="rounded-2xl border border-black/10 p-4 underline underline-offset-4">
-            Публикация №{id} в Telegram ↗
+          <a key={id} href={`${channel}/${id}`} className="music-card flex items-center justify-between gap-2 p-5 text-sm font-medium hover:text-brand">
+            Публикация №{id} в Telegram <ArrowUpRight size={16} aria-hidden />
           </a>
         ))}
       </div>

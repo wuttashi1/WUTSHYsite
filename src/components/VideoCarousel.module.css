@@ -1,25 +1,34 @@
-.section { overflow: hidden; background: var(--page, #fff); color: var(--ink, #111); padding: 48px 0 64px; }
+.section { overflow: hidden; background: var(--page, #fff); color: var(--ink, #111); padding-bottom: 12px; }
 .gallery { position: relative; padding-right: 80px; }
 .gallery::before { content: ""; position: absolute; inset: 12% 15%; background: radial-gradient(ellipse at 25% 40%, #e9deff80, transparent 60%), radial-gradient(ellipse at 80% 65%, #d5f8f780, transparent 60%); filter: blur(40px); pointer-events: none; }
-.stage { position: relative; height: 480px; perspective: 1400px; touch-action: pan-y; }
-.card { position: absolute; top: 50%; left: 50%; margin-top: -180px; height: 360px; border-radius: 24px; background: #e9e9ed; color: white; overflow: hidden; box-shadow: 0 25px 40px -18px #24213555, 0 7px 14px -8px #24213530; transition: transform 850ms cubic-bezier(.22,1,.36,1), opacity 650ms; }
+.stage { position: relative; height: 412px; perspective: 1400px; touch-action: pan-y; }
+.card { position: absolute; top: 50%; left: 50%; margin-top: -180px; height: 360px; border-radius: var(--radius); background: var(--tile); color: white; overflow: hidden; box-shadow: 0 25px 40px -18px #24213555, 0 7px 14px -8px #24213530; transition: transform 850ms cubic-bezier(.22,1,.36,1), opacity 650ms; }
 .landscape { width: 640px; }
 .portrait { width: 202.5px; }
 .preview { position: relative; display: block; width: 100%; height: 100%; cursor: pointer; }
-.preview img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+.preview img { transition: transform 900ms cubic-bezier(.22,1,.36,1); }
 .preview::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(125deg, #ffffff25, transparent 35%, transparent 70%, #ffffff12); box-shadow: inset 0 1px 0 #ffffff60; pointer-events: none; }
 .card[data-current="true"] .preview:hover img { transform: scale(1.035); }
-.play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 60px; height: 60px; padding-left: 3px; border-radius: 50%; background: #ffffffb8; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 #fff, 0 4px 20px #0002; color: #111; z-index: 1; transition: background 200ms, scale 200ms; }
-.preview:hover .play { background: #fffffff0; scale: 1.07; }
+.play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 48px; height: 48px; padding-left: 3px; border-radius: 50%; background: var(--action); color: var(--on-action); z-index: 1; transition: background 200ms, scale 200ms; }
+.preview:hover .play { scale: 1.07; }
 .rail { position: absolute; z-index: 20; right: 4px; top: 50%; transform: translateY(-50%); width: 62px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; border-radius: 34px; border: 1px solid #fff; color: #777882; background: linear-gradient(125deg, #ffffffc9, #eff0f666 55%, #ffffffb3); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); box-shadow: inset 1px 1px 2px #fff, inset -1px -1px 2px #ffffff90, 0 12px 32px #39334f12, 0 0 0 1px #22222206; cursor: pointer; transition: box-shadow 350ms, background 350ms; touch-action: pan-y; }
 .rail:hover { background: linear-gradient(125deg, #fff, #e9e4ff99 55%, #dcf7f499); box-shadow: inset 1px 1px 2px #fff, 0 15px 35px #71638b25; }
 .railTrack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .tick, .tickActive { display: block; width: 14px; height: 3px; border-radius: 4px; background: #a5a5b14d; transition: width 650ms, background 650ms, box-shadow 650ms; }
-.tickActive { width: 28px; background: #777384; box-shadow: 0 0 12px #bcafff80; }
+.tickActive { width: 28px; background: var(--brand); }
 .close { position: absolute; top: 12px; right: 12px; z-index: 20; display: grid; place-items: center; width: 36px; height: 36px; background: #ffffffd9; color: #111; border-radius: 50%; cursor: pointer; backdrop-filter: blur(16px); }
-.preview:focus-visible, .rail:focus-visible, .close:focus-visible { outline: 3px solid #8c86ae; outline-offset: -4px; }
+.preview:focus-visible, .rail:focus-visible, .close:focus-visible { outline: 3px solid var(--brand); outline-offset: -4px; }
 @media (max-width: 900px) { .landscape { width: min(640px, 68vw); height: calc(min(640px, 68vw) * 9 / 16); margin-top: calc(min(640px, 68vw) * -9 / 32); } }
-@media (max-width: 767px) { .section { padding: 36px 0; } .gallery { padding-right: 42px; } .stage { height: 380px; perspective: 1000px; } .card { border-radius: 20px; } .portrait { width: 180px; height: 320px; margin-top: -160px; } .landscape { width: 72vw; height: calc(72vw * 9 / 16); margin-top: calc(-72vw * 9 / 32); } .play { width: 48px; height: 48px; } .rail { right: -6px; width: 44px; height: 180px; gap: 18px; } .tickActive { width: 20px; } .tick { width: 10px; } }
+@media (max-width: 767px) { .section { padding-bottom: 4px; } .gallery { padding-right: 42px; } .stage { height: 344px; perspective: 1000px; } .card { border-radius: 20px; } .portrait { width: 180px; height: 320px; margin-top: -160px; } .landscape { width: 72vw; height: calc(72vw * 9 / 16); margin-top: calc(-72vw * 9 / 32); } .rail { right: -6px; width: 44px; height: 180px; gap: 18px; } .tickActive { width: 20px; } .tick { width: 10px; } }
 @media (prefers-reduced-motion: reduce) { .card, .preview img, .play, .rail, .tick, .tickActive { transition: none; } .preview:hover img { transform: none; } }
 :global([data-theme="dark"]) .gallery::before { opacity: .14; }
 :global([data-theme="dark"]) .rail { background: #ffffff10; border-color: #ffffff24; box-shadow: none; color: #eee; }
+
+.fallback {
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between;
+  align-items:flex-start; text-align:left; padding:clamp(16px,3vw,32px); color:var(--ink);
+  background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--brand) 22%, transparent),transparent 70%), var(--tile);
+  font-size:clamp(13px,1.5vw,19px); line-height:1.2; font-weight:600;
+}
+.fallback span:first-child { font:800 13px var(--font-display); letter-spacing:-.04em; }
+@media (max-width: 500px) { .play { width:40px; height:40px; } .play svg { width:18px; } }
