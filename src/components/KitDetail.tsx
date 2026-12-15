@@ -31,11 +31,11 @@ export function KitDetail({
     .map((t) => kitTrackToTrack(t, kit));
 
   return (
-    <section className="py-10 md:py-16">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
+    <section className="music-page">
+      <div className="music-wrap">
         <Link
           href="/drum-kits"
-          className="mb-6 inline-flex items-center gap-2 text-sm text-black/50 transition-colors hover:text-black"
+          className="mb-6 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
           {...hoverProps}
         >
           <ArrowLeft size={16} /><T> Back to kits
@@ -49,6 +49,7 @@ export function KitDetail({
             className="lg:sticky lg:top-24 lg:self-start"
           >
             <AnimatedCover
+              sizes="(max-width: 1023px) 100vw, 560px"
               trackId={kit.tracks?.[0]?.id}
               coverUrl={kit.cover_url}
               coverVideoUrl={kit.cover_video_url}
@@ -70,7 +71,7 @@ export function KitDetail({
             )}
 
             {kit.description && (
-              <p className="mt-6 leading-relaxed text-black/60">
+              <p className="mt-6 leading-relaxed text-muted">
                 <T>{kit.description}</T>
               </p>
             )}
@@ -78,7 +79,7 @@ export function KitDetail({
             {kit.tags.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2">
                 {kit.tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-black/5 px-3 py-1 text-xs">
+                  <span key={tag} className="rounded-full bg-soft px-3 py-1 text-xs">
                     <T>{tag}</T>
                   </span>
                 ))}
@@ -98,7 +99,7 @@ export function KitDetail({
                   href={kit.buy_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="block w-full rounded-2xl bg-black py-3.5 text-center text-sm font-medium text-white transition-colors hover:bg-black/80"
+                  className="block w-full rounded-full bg-action py-3.5 text-center text-sm font-medium text-on-action transition-opacity hover:opacity-85"
                   {...hoverProps}
                 ><T>
                   Buy now
@@ -106,7 +107,7 @@ export function KitDetail({
               ) : (
                 <a
                   href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Purchase: ${kit.title}`)}`}
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-black/10 py-3.5 text-sm font-medium transition-colors hover:bg-black hover:text-white"
+                  className="flex items-center justify-center gap-2 rounded-full border border-line py-3.5 text-sm font-medium transition-colors hover:bg-action hover:text-on-action"
                   {...hoverProps}
                 >
                   <Mail size={16} /><T>
@@ -125,16 +126,15 @@ export function KitDetail({
                       <div
                         key={track.id}
                         className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors ${
-                          active ? "bg-black/5" : "hover:bg-black/[0.03]"
+                          active ? "bg-soft" : "hover:bg-soft"
                         }`}
                       >
-                        <span className="w-5 text-xs text-black/30">{i + 1}</span>
+                        <span className="w-5 text-xs text-muted">{i + 1}</span>
                         {track.audio_url ? (
                           <PlayButton
                             track={kitTrackToTrack(track, kit)}
                             queue={queue}
                             size="sm"
-                            variant="dark"
                           />
                         ) : (
                           <span className="h-8 w-8" />
@@ -142,7 +142,7 @@ export function KitDetail({
                         <span className="flex-1 truncate text-sm">
                           <T>{track.title}</T>
                         </span>
-                        <span className="text-xs text-black/30">
+                        <span className="text-xs text-muted">
                           <T>{formatDuration(track.duration_seconds)}</T>
                         </span>
                       </div>

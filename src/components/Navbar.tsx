@@ -1,15 +1,15 @@
 "use client";
 
-
 import { T, LocalizedInput } from "@/components/LocaleProvider";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Search, Menu, X } from "lucide-react";
+import { Search, Menu, X, Mail } from "lucide-react";
 import { useState } from "react";
 import { useHoverSound } from "@/hooks/useHoverSound";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/Logo";
-import { LanguageSwitcher } from "@/components/LocaleProvider";
+import { LanguageRoller } from "./LanguageRoller";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "/beats", label: "Beats" },
@@ -27,13 +27,17 @@ export function Navbar() {
 
   if (pathname.startsWith("/admin") || pathname === "/visualizer/editor") return null;
   if (pathname === "/connect") return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#111]/95 text-white backdrop-blur-xl">
+    <header className="portfolio-header sticky top-0 z-50 border-b border-white/10 text-white">
       <nav aria-label="Portfolio" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
         <Logo href="/connect" size={36} className="text-white" />
-        <div className="flex items-center gap-4 sm:gap-6">
-          <a href="#projects" className="hidden text-xs text-white/60 hover:text-white sm:block"><T>Projects</T></a>
-          <a href="#contact" className="text-xs text-white/70 hover:text-white"><T>Contact</T></a>
-          <LanguageSwitcher />
+        <div className="flex items-center gap-2 sm:gap-6">
+          <a href="#projects" className="hidden text-xs text-white/85 hover:text-white sm:block"><T>Projects</T></a>
+          <a href="#contact" className="text-xs text-white/70 hover:text-white">
+            <Mail size={18} aria-hidden className="min-[380px]:hidden" />
+            <span className="max-[380px]:sr-only"><T>Contact</T></span>
+          </a>
+          <ThemeToggle />
+          <LanguageRoller />
         </div>
       </nav>
     </header>
@@ -48,25 +52,25 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#111]/95 text-white shadow-sm backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6">
+    <header className="portfolio-header sticky top-0 z-50 border-b border-white/10 text-white shadow-sm">
+      <nav className="site-nav">
         <div {...hoverProps}>
           <Logo size={36} className="text-white" />
         </div>
 
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-9 lg:flex">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={`relative text-sm transition-colors hover:text-white/80 ${
-                (pathname === link.href || pathname.startsWith(link.href + "/")) ? "text-white" : "text-white/60"
+                (pathname === link.href || pathname.startsWith(link.href + "/")) ? "text-white" : "text-white/85"
               }`}
               {...hoverProps}
             >
               <T>{link.label}</T>
               {link.badge && (
-                <span className="ml-1.5 rounded-full bg-[#4ade80] px-1.5 py-0.5 text-[10px] font-bold text-black">
+                <span className="ml-1.5 new-label">
                   <T>{link.badge}</T>
                 </span>
               )}
@@ -74,7 +78,7 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <form
             onSubmit={handleSearch}
             className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm transition-colors focus-within:bg-white/15"
@@ -91,9 +95,12 @@ export function Navbar() {
           </form>
         </div>
 
-        <LanguageSwitcher />
+        <div className="flex items-center gap-2 sm:gap-4">
+          <ThemeToggle />
+          <LanguageRoller />
+        </div>
         <button
-          className="md:hidden"
+          className="lg:hidden p-1"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Menu"
           aria-expanded={mobileOpen}
@@ -108,7 +115,7 @@ export function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-white/10 md:hidden"
+            className="overflow-hidden border-t border-white/10 lg:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-3">
               <form
@@ -135,7 +142,7 @@ export function Navbar() {
                 >
                   <T>{link.label}</T>
                   {link.badge && (
-                    <span className="ml-1.5 rounded-full bg-[#4ade80] px-1.5 py-0.5 text-[10px] font-bold text-black">
+                    <span className="ml-1.5 new-label">
                       <T>{link.badge}</T>
                     </span>
                   )}

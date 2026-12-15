@@ -19,36 +19,36 @@ export default async function BeatsPage() {
   ]);
 
   return (
-    <div className="pb-28">
-      <section className="py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 md:px-6">
+    <div className="music-page">
+      <section>
+        <div className="music-wrap">
           <BeatsTabs />
           <Reveal>
-            <SectionHeader
+            <SectionHeader pageTitle
               title={settings.content.pages.beats.title}
               subtitle={settings.content.pages.beats.subtitle}
             />
           </Reveal>
           {beats.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="music-grid">
               {beats.map((work, i) => (
                 <WorkCard key={work.id} work={work} index={i} queue={beats} />
               ))}
             </div>
           ) : (
-            <p className="text-black/40"><T>No beats yet. Check back soon.</T></p>
+            <p className="text-muted"><T>No beats yet. Check back soon.</T></p>
           )}
         </div>
       </section>
 
       {placements.length > 0 && (
-        <section id="placements" className="bg-[#fafafa] py-16 md:py-24">
-          <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <section id="placements" className="music-section">
+          <div className="music-wrap">
             <SectionHeader
               title={settings.content.pages.placements.title}
               subtitle={settings.content.pages.placements.subtitle}
             />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="music-grid release-grid">
               {placements.map((work, i) => (
                 <PlacementCard
                   key={work.id}

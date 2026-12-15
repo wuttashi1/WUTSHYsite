@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-canvas: var(--page);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-tile: var(--tile);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-soft: var(--soft);
+  --color-brand: var(--brand);
+}
+
 @theme {
   --color-bg: #fafafa;
   --color-surface: #111111;

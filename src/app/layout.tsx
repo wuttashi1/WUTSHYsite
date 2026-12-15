@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import { Inter, Inter_Tight, Unbounded } from "next/font/google";
 import "./globals.css";
+import "./portfolio.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PlayerProvider } from "@/context/PlayerContext";
@@ -14,6 +16,9 @@ const inter = Inter({
   subsets: ["latin", "cyrillic"],
   variable: "--font-inter",
 });
+
+const tight = Inter_Tight({ subsets: ["latin", "cyrillic"], variable: "--font-tight" });
+const display = Unbounded({ subsets: ["latin"], weight: "800", variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: "WUTSHY — Producer & Mix Engineer",
@@ -35,14 +40,18 @@ export default async function RootLayout({
   const overrides = Object.fromEntries(locales.map(language => [language, contentDictionary(settings.content, settings.content_locales?.[language])]));
 
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${tight.variable} ${display.variable}`}>
       <body className="min-h-screen flex flex-col">
-        <LocaleProvider initialLocale={locale} overrides={overrides}><PlayerProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer settings={settings} />
-          <PlayerBar />
-        </PlayerProvider></LocaleProvider>
+        <ThemeProvider attribute="data-theme" storageKey="wutshy-theme" defaultTheme="system" enableSystem enableColorScheme={false}>
+          <LocaleProvider initialLocale={locale} overrides={overrides}>
+            <PlayerProvider>
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer settings={settings} />
+              <PlayerBar />
+            </PlayerProvider>
+          </LocaleProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

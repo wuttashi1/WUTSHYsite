@@ -3556,5 +3556,65 @@
     "Показуємо збережений каталог. Нові відео з’являться після успішного оновлення.",
     "Showing the last available videos. New uploads will appear after the next successful update.",
     "Der gespeicherte Katalog wird angezeigt. Neue Videos erscheinen nach der nächsten erfolgreichen Aktualisierung."
+  ],
+  "Toggle theme": [
+    "Переключить тему",
+    "Перемкнути тему",
+    "Toggle theme",
+    "Design wechseln"
+  ],
+  "All beats": [
+    "Все биты",
+    "Усі біти",
+    "All beats",
+    "Alle Beats"
+  ],
+  "WUTSHY picks": [
+    "Выбор WUTSHY",
+    "Вибір WUTSHY",
+    "WUTSHY picks",
+    "WUTSHY empfiehlt"
+  ],
+  "Previous cover": [
+    "Предыдущая обложка",
+    "Попередня обкладинка",
+    "Previous cover",
+    "Vorheriges Cover"
+  ],
+  "Next cover": [
+    "Следующая обложка",
+    "Наступна обкладинка",
+    "Next cover",
+    "Nächstes Cover"
+  ],
+  "Play": [
+    "Слушать",
+    "Слухати",
+    "Play",
+    "Abspielen"
+  ],
+  "Pause": [
+    "Пауза",
+    "Пауза",
+    "Pause",
+    "Pause"
+  ],
+  "Seek": [
+    "Перемотка",
+    "Перемотування",
+    "Seek",
+    "Wiedergabeposition"
+  ],
+  "Original beats, mixing and drum kits.": [
+    "Авторские биты, сведение и драм-киты.",
+    "Авторські біти, зведення та драм-кіти.",
+    "Original beats, mixing and drum kits.",
+    "Eigene Beats, Mixing und Drumkits."
+  ],
+  "From trap to new jazz.": [
+    "От трэпа до нью-джаза.",
+    "Від трепу до нью-джазу.",
+    "From trap to new jazz.",
+    "Von Trap bis New Jazz."
   ]
 }

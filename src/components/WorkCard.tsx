@@ -29,12 +29,12 @@ export function WorkCard({ work, index = 0, queue }: WorkCardProps) {
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative overflow-hidden rounded-3xl bg-[#111] text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/20"
+      transition={{ duration: 0.5, delay: (index % 4) * 0.045, ease: [0.22, 1, 0.36, 1] }}
+      className="music-card group overflow-hidden"
       {...hoverProps}
     >
-      <Link href={`/beats/${work.id}`} className="block">
-        <div className="relative aspect-[16/11] overflow-hidden">
+      <div className="relative aspect-[16/11] overflow-hidden">
+        <Link href={`/beats/${work.id}`} className="block h-full">
           <AnimatedCover
             trackId={work.id}
             coverUrl={work.cover_url}
@@ -43,56 +43,54 @@ export function WorkCard({ work, index = 0, queue }: WorkCardProps) {
             fallbackChar={work.title.charAt(0).toUpperCase()}
             className="h-full w-full transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        </Link>
+        {work.audio_url && (
+          <div className="absolute bottom-3 right-3">
+            <PlayButton track={track} queue={playerQueue} size="lg" />
+          </div>
+        )}
 
-          {work.audio_url && (
-            <div className="absolute bottom-3 right-3 opacity-100 transition-all duration-300 md:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
-              <PlayButton track={track} queue={playerQueue} size="lg" />
-            </div>
-          )}
+        {(work.bpm || work.musical_key) && (
+          <div className="pointer-events-none absolute left-3 top-3 flex gap-1.5">
+            {work.bpm && (
+              <span className="rounded-full bg-black/70 text-white px-2.5 py-1 text-[10px] font-medium backdrop-blur">
+                {work.bpm}<T> BPM
+              </T></span>
+            )}
+            {work.musical_key && (
+              <span className="rounded-full bg-black/70 text-white px-2.5 py-1 text-[10px] font-medium backdrop-blur">
+                <T>{work.musical_key}</T>
+              </span>
+            )}
+          </div>
+        )}
 
-          {(work.bpm || work.musical_key) && (
-            <div className="absolute left-3 top-3 flex gap-1.5">
-              {work.bpm && (
-                <span className="rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-medium backdrop-blur">
-                  {work.bpm}<T> BPM
-                </T></span>
-              )}
-              {work.musical_key && (
-                <span className="rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-medium backdrop-blur">
-                  <T>{work.musical_key}</T>
-                </span>
-              )}
-            </div>
-          )}
-
-          {active && (
-            <div className="absolute right-3 top-3 flex items-end gap-0.5">
-              {[0, 1, 2].map((i) => (
-                <motion.span
-                  key={i}
-                  className="w-1 rounded-full bg-[#facc15]"
-                  animate={{ height: [4, 14, 4] }}
-                  transition={{
-                    duration: 0.8,
-                    repeat: Infinity,
-                    delay: i * 0.15,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      </Link>
+        {active && (
+          <div className="pointer-events-none absolute right-3 top-3 flex items-end gap-0.5">
+            {[0, 1, 2].map((i) => (
+              <motion.span
+                key={i}
+                className="w-1 rounded-full bg-brand"
+                animate={{ height: [4, 14, 4] }}
+                transition={{
+                  duration: 0.8,
+                  repeat: Infinity,
+                  delay: i * 0.15,
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
 
       <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <Link href={`/beats/${work.id}`} className="min-w-0">
-            <h3 className="truncate text-lg font-bold lowercase transition-colors group-hover:text-[#facc15]">
+            <h3 className="truncate text-lg font-bold transition-colors group-hover:text-brand">
               <T>{work.title}</T>
             </h3>
             {work.artist && (
-              <p className="text-xs text-white/40"><T>{work.artist}</T></p>
+              <p className="text-xs text-muted"><T>{work.artist}</T></p>
             )}
           </Link>
           {work.price !== null && (
@@ -103,7 +101,7 @@ export function WorkCard({ work, index = 0, queue }: WorkCardProps) {
         </div>
 
         {work.description && (
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/50">
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
             <T>{work.description}</T>
           </p>
         )}
@@ -113,7 +111,7 @@ export function WorkCard({ work, index = 0, queue }: WorkCardProps) {
             {work.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/70"
+                className="rounded-full music-chip"
               >
                 <T>{tag}</T>
               </span>

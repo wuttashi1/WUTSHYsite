@@ -37,16 +37,16 @@ export function Footer({ settings }: FooterProps) {
   ).filter(([, s]) => s.enabled && s.url);
 
   return (
-    <footer id="contact" className="border-t border-black/5 bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 md:px-6">
-        <a href="/connect" className="portfolio-switch group mb-12 flex flex-col gap-6 rounded-3xl bg-[#111] p-7 text-white sm:flex-row sm:items-center sm:justify-between md:p-10">
-          <div><p className="mb-3 text-xs tracking-[.18em] text-white/45"><T>THE OTHER SIDE / CODE</T></p><span className="text-xl font-semibold tracking-tight sm:text-3xl">IT PORTFOLIO</span></div>
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d9f99d] text-black transition-transform duration-300 group-hover:rotate-45"><ArrowUpRight size={24} /></span>
+    <footer id="contact" className="music-footer border-t border-line">
+      <div className="music-wrap py-12">
+        <a href="/connect" className="portfolio-switch group mb-12 flex flex-col gap-6 rounded-3xl bg-tile p-7 text-ink sm:flex-row sm:items-center sm:justify-between md:p-10">
+          <div><p className="mb-3 text-xs tracking-[.18em] text-muted"><T>THE OTHER SIDE / CODE</T></p><span className="text-xl font-semibold tracking-tight sm:text-3xl">IT PORTFOLIO</span></div>
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-action text-on-action transition-transform duration-300 group-hover:rotate-45"><ArrowUpRight size={24} /></span>
         </a>
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <Logo size={40} className="text-black" />
-            <p className="mt-4 text-sm leading-relaxed text-black/50">
+            <Logo size={40} className="text-ink" />
+            <p className="mt-4 text-sm leading-relaxed text-muted">
               <T>{settings.content.hero.tagline}</T>. <T>{settings.content.footer.tagline}</T>
             </p>
             {activeSocials.length > 0 && (
@@ -59,7 +59,7 @@ export function Footer({ settings }: FooterProps) {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-black/5 transition-colors hover:bg-black/10"
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-soft transition-colors hover:bg-soft"
                       aria-label={key}
                       {...hoverProps}
                     >
@@ -72,7 +72,7 @@ export function Footer({ settings }: FooterProps) {
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-black/40"><T>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-muted"><T>
               Navigation
             </T></h3>
             <nav className="mt-4 flex flex-col gap-2">
@@ -85,7 +85,7 @@ export function Footer({ settings }: FooterProps) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm text-black/60 transition-colors hover:text-black"
+                  className="text-sm text-muted transition-colors hover:text-ink"
                   {...hoverProps}
                 >
                   <T>{link.label}</T>
@@ -95,38 +95,38 @@ export function Footer({ settings }: FooterProps) {
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-black/40"><T>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-muted"><T>
               Contact
             </T></h3>
             {settings.contact.show_email && settings.contact.email && (
               <a
                 href={`mailto:${settings.contact.email}`}
-                className="mt-4 flex items-center gap-2 text-sm text-black/60 transition-colors hover:text-black"
+                className="mt-4 flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
                 {...hoverProps}
               >
                 <Mail size={16} />
                 <T>{settings.contact.email}</T>
               </a>
             )}
-            <p className="mt-4 text-sm text-black/40">
+            <p className="mt-4 text-sm text-muted">
               <T>{settings.content.footer.contact_text}</T>
             </p>
             <ContactForm area="music" profile={settings.contact} />
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-black/5 pt-8 text-xs text-black/40 md:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-line pt-8 text-xs text-muted md:flex-row">
           <p><T>{settings.content.footer.copyright}</T></p>
-          <div className="flex gap-4">
-            <Link href="/about" className="hover:text-black" {...hoverProps}><T>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/about" className="hover:text-ink" {...hoverProps}><T>
               About
             </T></Link>
             <span>·</span>
-            <Link href="/privacy" className="hover:text-black" {...hoverProps}><T>
+            <Link href="/privacy" className="hover:text-ink" {...hoverProps}><T>
               Privacy Policy
             </T></Link>
             <span>·</span>
-            <Link href="/terms" className="hover:text-black" {...hoverProps}><T>
+            <Link href="/terms" className="hover:text-ink" {...hoverProps}><T>
               Terms of Service
             </T></Link>
           </div>

@@ -53,8 +53,8 @@ export function MixBeforeAfter({ work, queue, index = 0 }: { work: Work; queue: 
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="overflow-hidden rounded-3xl bg-[#111] text-white"
+      transition={{ duration: 0.5, delay: (index % 4) * 0.045, ease: [0.22, 1, 0.36, 1] }}
+      className="music-card group overflow-hidden"
       {...hoverProps}
     >
       <div className="relative aspect-[16/10] overflow-hidden">
@@ -63,6 +63,7 @@ export function MixBeforeAfter({ work, queue, index = 0 }: { work: Work; queue: 
             src={work.cover_url}
             alt={work.title}
             fill
+            sizes="(max-width: 700px) 100vw, (max-width: 1023px) 50vw, 390px"
             className="object-cover transition-all duration-500"
             style={{ filter: rawFilter }}
           />
@@ -84,7 +85,7 @@ export function MixBeforeAfter({ work, queue, index = 0 }: { work: Work; queue: 
           className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur ${
             mode === "before"
               ? "bg-black/70 text-white/70"
-              : "bg-[#facc15] text-black"
+              : "bg-action text-on-action"
           }`}
         >
           <T>{mode === "before" ? "Raw" : "Mixed & Mastered"}</T>
@@ -93,7 +94,7 @@ export function MixBeforeAfter({ work, queue, index = 0 }: { work: Work; queue: 
         {currentUrl && (
           <button
             onClick={toggle}
-            className="absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform hover:scale-105"
+            className="absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-full music-play music-play-cover shadow-lg transition-transform hover:scale-105"
             aria-label={playing ? "Pause" : "Play"}
           >
             {playing ? <Pause size={18} /> : <Play size={18} className="ml-0.5" />}
@@ -104,19 +105,19 @@ export function MixBeforeAfter({ work, queue, index = 0 }: { work: Work; queue: 
       <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="truncate text-lg font-bold"><T>{work.title}</T></h3>
-            {work.artist && <p className="text-xs text-white/40"><T>{work.artist}</T></p>}
+            <h3 className="text-lg font-bold leading-tight"><T>{work.title}</T></h3>
+            {work.artist && <p className="text-xs text-muted"><T>{work.artist}</T></p>}
           </div>
         </div>
 
         {hasBoth && (
-          <div className="mt-4 grid grid-cols-2 gap-1 rounded-full bg-white/5 p-1">
+          <div className="mt-4 grid grid-cols-2 gap-1 rounded-full bg-soft p-1">
             {(["before", "after"] as Mode[]).map((m) => (
               <button
                 key={m}
                 onClick={() => switchMode(m)}
                 className={`rounded-full py-2 text-xs font-medium capitalize transition-colors ${
-                  mode === m ? "bg-white text-black" : "text-white/50 hover:text-white"
+                  mode === m ? "bg-action text-on-action" : "text-muted hover:text-ink"
                 }`}
               >
                 <T>{m === "before" ? "Before (raw)" : "After (mix)"}</T>
@@ -128,22 +129,22 @@ export function MixBeforeAfter({ work, queue, index = 0 }: { work: Work; queue: 
         {currentUrl && (
           <div className="mt-4 flex items-center gap-3">
             <div
-              className="group h-1.5 flex-1 cursor-pointer rounded-full bg-white/10"
+              className="group h-1.5 flex-1 cursor-pointer rounded-full bg-line"
               onClick={seek}
             >
               <div
-                className="h-full rounded-full bg-[#facc15]"
+                className="h-full rounded-full bg-brand"
                 style={{ width: duration ? `${(time / duration) * 100}%` : "0%" }}
               />
             </div>
-            <span className="text-xs tabular-nums text-white/40">
+            <span className="text-xs tabular-nums text-muted">
               <T>{formatDuration(time)}</T> / <T>{formatDuration(duration)}</T>
             </span>
           </div>
         )}
 
         {work.description && (
-          <p className="mt-4 text-sm leading-relaxed text-white/50">
+          <p className="mt-4 text-sm leading-relaxed text-muted">
             <T>{work.description}</T>
           </p>
         )}
