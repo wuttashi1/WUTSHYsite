@@ -9,6 +9,7 @@ import { CategoryCard } from "@/components/CategoryCard";
 import { WorkCard } from "@/components/WorkCard";
 import { PlacementCard } from "@/components/PlacementCard";
 import { DrumKitCard } from "@/components/DrumKitCard";
+import { workToTrack, kitTrackToTrack } from "@/lib/data";
 import { HeroSection } from "@/components/HeroSection";
 import { TrendingCarousel } from "@/components/TrendingCarousel";
 import { VideoCarousel } from "@/components/VideoCarousel";
@@ -27,26 +28,33 @@ export default async function HomePage() {
   const placements = featured.filter((w) => w.type === "placement");
   const featuredKits = drumKits.filter((k) => k.is_featured).slice(0, 3);
 
-  const heroItems = [
-    ...featuredKits.map((k) => ({
-      id: k.id,
-      title: k.title,
-      cover_url: k.cover_url,
-      accent_color: "#a3e635",
-    })),
-    ...beats.map((b) => ({
-      id: b.id,
-      title: b.title,
-      cover_url: b.cover_url,
-      accent_color: b.accent_color,
-    })),
-  ].slice(0, 5);
+  const featuredIds = new Set(beats.map(beat => beat.id));
+  const picks = allBeats.filter(beat => featuredIds.has(beat.id));
+  const heroItems = (picks.length ? picks : allBeats).slice(0, featuredKits.length ? 4 : 5).map(beat => ({
+    track: workToTrack(beat),
+    href: `/beats/${beat.id}`,
+    genre: beat.tags[0],
+    details: [beat.bpm && `${beat.bpm} BPM`, beat.musical_key].filter(Boolean).join(" · "),
+  }));
+
+  for (const kit of featuredKits) {
+    if (heroItems.length >= 5) break;
+    const sample = kit.tracks?.find(track => track.audio_url);
+    heroItems.push({
+      track: sample ? kitTrackToTrack(sample, kit) : {
+        id: kit.id, title: kit.title, coverUrl: kit.cover_url, audioUrl: "",
+      },
+      href: `/drum-kits/${kit.id}`,
+      genre: kit.tags[0],
+      details: sample ? kit.title : "Drum Kits",
+    });
+  }
 
   const trending = allBeats.slice(0, 8);
 
   return (
     <div className="pb-28">
-      <HeroSection settings={settings} items={heroItems} />
+      <HeroSection hero={settings.content.hero} contact={settings.contact} items={heroItems} />
 
       <div className="pb-8">
         <TrendingCarousel items={trending} />

@@ -1,4 +1,4 @@
-.section { overflow: hidden; background: #fff; color: #111; padding: 48px 0 64px; }
+.section { overflow: hidden; background: var(--page, #fff); color: var(--ink, #111); padding: 48px 0 64px; }
 .gallery { position: relative; padding-right: 80px; }
 .gallery::before { content: ""; position: absolute; inset: 12% 15%; background: radial-gradient(ellipse at 25% 40%, #e9deff80, transparent 60%), radial-gradient(ellipse at 80% 65%, #d5f8f780, transparent 60%); filter: blur(40px); pointer-events: none; }
 .stage { position: relative; height: 480px; perspective: 1400px; touch-action: pan-y; }
@@ -21,3 +21,5 @@
 @media (max-width: 900px) { .landscape { width: min(640px, 68vw); height: calc(min(640px, 68vw) * 9 / 16); margin-top: calc(min(640px, 68vw) * -9 / 32); } }
 @media (max-width: 767px) { .section { padding: 36px 0; } .gallery { padding-right: 42px; } .stage { height: 380px; perspective: 1000px; } .card { border-radius: 20px; } .portrait { width: 180px; height: 320px; margin-top: -160px; } .landscape { width: 72vw; height: calc(72vw * 9 / 16); margin-top: calc(-72vw * 9 / 32); } .play { width: 48px; height: 48px; } .rail { right: -6px; width: 44px; height: 180px; gap: 18px; } .tickActive { width: 20px; } .tick { width: 10px; } }
 @media (prefers-reduced-motion: reduce) { .card, .preview img, .play, .rail, .tick, .tickActive { transition: none; } .preview:hover img { transform: none; } }
+:global([data-theme="dark"]) .gallery::before { opacity: .14; }
+:global([data-theme="dark"]) .rail { background: #ffffff10; border-color: #ffffff24; box-shadow: none; color: #eee; }

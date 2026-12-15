@@ -267,6 +267,19 @@ Interactive concept|Интерактивный концепт|Інтеракти
 Inventory|Инвентарь|Інвентар|Inventar
 Slot|Слот|Слот|Platz
 Equipment & crafting|Экипировка и крафт|Спорядження та крафт|Ausrüstung & Crafting
+Theme|Тема|Тема|Design
+Use device theme|Как на устройстве|Як на пристрої|Systemeinstellung
+Light theme|Светлая|Світла|Hell
+Dark theme|Тёмная|Темна|Dunkel
+All beats|Все биты|Усі біти|Alle Beats
+WUTSHY picks|Выбор WUTSHY|Вибір WUTSHY|WUTSHY empfiehlt
+Previous cover|Предыдущая обложка|Попередня обкладинка|Vorheriges Cover
+Next cover|Следующая обложка|Наступна обкладинка|Nächstes Cover
+Play|Слушать|Слухати|Abspielen
+Pause|Пауза|Пауза|Pause
+Seek|Перемотка|Перемотування|Wiedergabeposition
+Original beats, mixing and drum kits.|Авторские биты, сведение и драм-киты.|Авторські біти, зведення та драм-кіти.|Eigene Beats, Mixing und Drumkits.
+From trap to new jazz.|От трэпа до нью-джаза.|Від трепу до нью-джазу.|Von Trap bis New Jazz.
 Inventory closed|Инвентарь закрыт|Інвентар закрито|Inventar geschlossen
 Close inventory|Закрыть инвентарь|Закрити інвентар|Inventar schließen
 Open inventory|Открыть инвентарь|Відкрити інвентар|Inventar öffnen

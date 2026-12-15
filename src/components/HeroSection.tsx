@@ -1,192 +1,186 @@
 "use client";
 
-
-import { HomeSocialLinks } from "@/components/HomeSocialLinks";
-import { T } from "@/components/LocaleProvider";
-import { SiteSettings } from "@/types";
-import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { useHoverSound } from "@/hooks/useHoverSound";
-import { BackgroundBlobs } from "@/components/anim/BackgroundBlobs";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { ArrowRight, AudioLines, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useTheme } from "next-themes";
+import { usePlayer } from "@/context/PlayerContext";
+import { useLocale } from "./LocaleProvider";
+import { HomeSocialLinks } from "./HomeSocialLinks";
 import { parseRotatingPhrases } from "@/lib/data";
+import type { PlayerTrack, SiteSettings } from "@/types";
 
-interface HeroItem {
-  id: string;
-  title: string;
-  cover_url: string | null;
-  accent_color: string | null;
+interface PickItem {
+  track: PlayerTrack;
+  href: string;
+  genre?: string;
+  details: string;
 }
 
-interface HeroSectionProps {
-  settings: SiteSettings;
-  items: HeroItem[];
+interface Props {
+  items: PickItem[];
+  hero: SiteSettings["content"]["hero"];
+  contact: SiteSettings["contact"];
 }
 
-const GRADIENTS = [
-  "from-pink-400 to-purple-500",
-  "from-purple-400 to-cyan-500",
-  "from-green-300 to-cyan-400",
-  "from-cyan-300 to-blue-400",
-  "from-yellow-300 to-pink-400",
-];
+function Cover({ track, sizes, priority = false }: { track: PlayerTrack; sizes: string; priority?: boolean }) {
+  return track.coverUrl
+    ? <Image alt="" src={track.coverUrl} fill sizes={sizes} priority={priority} className="object-cover" />
+    : <span className="cover-fallback" aria-hidden>W</span>;
+}
 
-export function HeroSection({ settings, items }: HeroSectionProps) {
-  const { hoverProps } = useHoverSound();
-  const phrases = useMemo(
-    () => parseRotatingPhrases(settings.content.hero.rotating_phrases),
-    [settings.content.hero.rotating_phrases]
-  );
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [cardIdx, setCardIdx] = useState(0);
+// A decorative waveform doubles as a progress bar for the selected preview.
+const bars = Array.from({ length: 95 }, (_, i) =>
+  Math.floor(4 + 36 * (.6 + Math.sin(i * .27) * .35) * (.55 + .45 * Math.sin(i * i * 65.6)))
+);
 
-  const cards =
-    items.length > 0
-      ? items.slice(0, 5)
-      : [
-          { id: "a", title: "wutshy — kit", cover_url: null, accent_color: "#a3e635" },
-          { id: "b", title: "beats", cover_url: null, accent_color: "#93c5fd" },
-          { id: "c", title: "mixing", cover_url: null, accent_color: "#f0abfc" },
-        ];
+function Waveform({ active }: { active: boolean }) {
+  const { progress, duration, seek } = usePlayer();
+  const { t } = useLocale();
+  return <div className="hero-wave">
+    {bars.map((height, i) => <span key={i} style={{ height }}
+      className={active && i < bars.length * progress / 100 ? "played" : ""} />)}
+    {active && duration > 0 && <input type="range" min={0} max={100} step={0.1}
+      value={progress} aria-label={t("Seek")} onChange={event => seek(Number(event.target.value))} />}
+  </div>;
+}
+
+export function HeroSection({ items, hero, contact }: Props) {
+  const { t } = useLocale();
+  const { resolvedTheme } = useTheme();
+  const { current, isPlaying, toggleTrack, playTrack } = usePlayer();
+  const reduced = useReducedMotion();
+  const root = useRef<HTMLElement>(null);
+  const start = useRef<number | null>(null);
+  const [visible, setVisible] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [step, setStep] = useState(0);
+  const phrases = parseRotatingPhrases(hero.rotating_phrases);
+  const count = items.length;
+  // Lead with a different cover in each design until the listener picks one.
+  const darkStart = items[2]?.track.audioUrl ? 2 : 0;
+  const lightIndex = step % (count || 1);
+  const index = (selected ?? lightIndex) % (count || 1);
+  const darkIndex = (selected ?? darkStart) % (count || 1);
+  const pick = items[darkIndex];
+  const queue = items.map(item => item.track).filter(track => track.audioUrl);
 
   useEffect(() => {
-    if (!phrases.length) return;
-    const t = setInterval(() => {
-      setPhraseIdx((p) => (p + 1) % phrases.length);
-      setCardIdx((c) => (c + 1) % cards.length);
-    }, 2800);
-    return () => clearInterval(t);
-  }, [cards.length, phrases.length]);
+    const node = root.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
-  return (
-    <section className="relative isolate overflow-hidden py-16 md:py-28">
-      <BackgroundBlobs />
+  useEffect(() => {
+    if (!visible || interacting || reduced || resolvedTheme !== "light" || isPlaying) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) setStep(value => value + 1);
+    }, 4200);
+    return () => clearInterval(timer);
+  }, [visible, interacting, reduced, resolvedTheme, isPlaying]);
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 md:grid-cols-2 md:px-6">
-        <div className="relative mx-auto h-80 w-72 md:h-96 md:w-80">
-          {cards.map((card, i) => {
-            const offset = (i - cardIdx + cards.length) % cards.length;
-            const isFront = offset === 0;
-            const depth = Math.min(offset, 3);
-            return (
-              <motion.div
-                key={card.id}
-                className="absolute inset-0"
-                initial={false}
-                animate={{
-                  scale: 1 - depth * 0.06,
-                  y: depth * 14,
-                  x: depth * 10,
-                  rotate: isFront ? -3 : depth * 3,
-                  opacity: depth > 3 ? 0 : 1,
-                  zIndex: cards.length - depth,
-                }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <div className="relative h-full w-full overflow-hidden rounded-3xl bg-[#111] shadow-2xl">
-                  {card.cover_url ? (
-                    <Image
-                      src={card.cover_url}
-                      alt={card.title}
-                      fill
-                      className="object-cover"
-                      priority={isFront}
-                    />
-                  ) : (
-                    <div
-                      className="flex h-full w-full flex-col items-center justify-center text-white"
-                      style={{
-                        background:
-                          card.accent_color || "#111",
-                      }}
-                    >
-                      <span className="text-6xl font-black text-black/20"><T>W</T></span>
-                    </div>
-                  )}
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                    <p className="text-sm font-semibold text-white">
-                      <T>{card.title}</T>
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+  useEffect(() => {
+    const playing = items.findIndex(item => item.track.id === current?.id);
+    if (playing !== -1) setSelected(playing);
+  }, [current?.id, items]);
 
-        <div>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-sm font-medium text-black/40"
-          >
-            <T>{settings.content.hero.tagline}</T>
-          </motion.p>
+  function select(next: number) {
+    const target = (next + count) % count;
+    if (target === (resolvedTheme === "dark" ? darkIndex : index)) return;
+    setSelected(target);
+    const track = items[target].track;
+    if (isPlaying && track.audioUrl && items.some(item => item.track.id === current?.id)) {
+      playTrack(track, queue);
+    }
+  }
 
-          <h1 className="mt-2 text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
-            <motion.span
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-              className="block"
-            >
-              <T>{settings.content.hero.title_prefix}</T>
-            </motion.span>
-            <span className="relative block h-[1.15em] overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={phraseIdx}
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  exit={{ y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className={`inline-block bg-gradient-to-r ${
-                    GRADIENTS[phraseIdx % GRADIENTS.length]
-                  } bg-clip-text text-transparent`}
-                >
-                  <T>{phrases[phraseIdx] || phrases[0]}</T>
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </h1>
+  function control({ track, href }: PickItem) {
+    const playing = current?.id === track.id && isPlaying;
+    if (!track.audioUrl) return <Link className="hero-play" href={href} aria-label={track.title}><ArrowRight /></Link>;
+    return <button className="hero-play" aria-label={t(playing ? "Pause" : "Play") + " " + track.title}
+      onClick={() => toggleTrack(track, queue)}>
+      {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+    </button>;
+  }
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-5 max-w-md text-base text-black/50 md:text-lg"
-          >
-            <T>{settings.content.hero.subtitle}</T>
-          </motion.p>
+  function arrow(from: number, direction: -1 | 1) {
+    if (count < 2) return null;
+    return <button className="cover-arrow" onClick={() => select(from + direction)}
+      aria-label={t(direction === 1 ? "Next cover" : "Previous cover")}>
+      {direction === 1 ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+    </button>;
+  }
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="mt-8 flex flex-wrap gap-3"
-          >
-            <Link
-              href="/beats"
-              className="rounded-full bg-black px-6 py-3 text-sm font-medium text-white transition-transform hover:scale-105"
-              {...hoverProps}
-            >
-              <T>{settings.content.hero.cta_primary}</T>
-            </Link>
-            <Link
-              href="/drum-kits"
-              className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium transition-colors hover:bg-black/5"
-              {...hoverProps}
-            >
-              <T>{settings.content.hero.cta_secondary}</T>
-            </Link>
-          </motion.div>
-          <div className="mt-6 border-t border-black/5 pt-5">
-            <HomeSocialLinks contact={settings.contact} />
+  return <section ref={root} className="music-hero">
+    {pick && <div className="hero-backdrop dark-only" key={pick.track.id}>
+      <Cover track={pick.track} sizes="(max-width: 760px) 100vw, 78vw" />
+    </div>}
+    <div className="hero-wrap">
+      <div className="hero-art" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}
+        onFocus={() => setInteracting(true)} onBlur={() => setInteracting(false)}>
+        <div className="light-only">
+          <div className="cover-stack" onTouchStart={e => { start.current = e.touches[0].clientX; }}
+            onTouchEnd={e => {
+              if (start.current === null || !count) return;
+              const delta = e.changedTouches[0].clientX - start.current;
+              if (Math.abs(delta) > 40) select(index + (delta < 0 ? 1 : -1));
+              start.current = null;
+            }}>
+            {!count && <div className="stack-card"><span className="cover-fallback">W</span></div>}
+            {items.map((item, i) => {
+              const depth = (i - index + count) % count;
+              if (depth > 2) return null;
+              return <div className="stack-card" key={item.track.id} data-depth={depth}>
+                <Cover track={item.track} priority={i === 0} sizes="(max-width: 760px) 235px, 338px" />
+                {depth === 0 && <div className="cover-caption">
+                  <Link href={item.href}>{item.track.title}<small>{t(item.details)}</small></Link>
+                  {control(item)}
+                </div>}
+              </div>;
+            })}
           </div>
+          {count > 1 && <div className="cover-controls">
+            {arrow(index, -1)}
+            {items.map(({ track }, i) => <button key={track.id} aria-label={track.title}
+              aria-pressed={i === index} onClick={() => select(i)} />)}
+            {arrow(index, 1)}
+          </div>}
         </div>
+        {pick && <div className="hero-player dark-only">
+          <div className="player-label"><AudioLines size={18} />{t("WUTSHY picks")}
+            <span>{String(darkIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
+          </div>
+          <div className="player-info">
+            <div className="player-art"><Cover track={pick.track} sizes="56px" /></div>
+            <Link href={pick.href}>{pick.track.title}
+              <small>{[pick.genre, t(pick.details)].filter(Boolean).join(" · ")}</small>
+            </Link>
+            {arrow(darkIndex, -1)}{control(pick)}{arrow(darkIndex, 1)}
+          </div>
+          <Waveform active={current?.id === pick.track.id} />
+        </div>}
       </div>
-    </section>
-  );
+      <div className="hero-copy">
+        <div className="hero-tag"><AudioLines size={20} />{t(hero.tagline)}</div>
+        <h1 className="light-only">{t(hero.title_prefix)}
+          <span className="hero-phrases">
+            {phrases.map((phrase, i) => <span key={i} className={t(phrase).length > 16 ? "long-phrase" : undefined} aria-hidden={i !== step % phrases.length}>{t(phrase)}</span>)}
+          </span>
+        </h1>
+        <h1 className="dark-only">WUTSHY</h1>
+        <p className="light-only">{t(hero.subtitle)}</p>
+        <p className="dark-only">{t("Original beats, mixing and drum kits.")}<br />{t("From trap to new jazz.")}</p>
+        <div className="hero-actions">
+          <Link href="/beats"><Play size={16} fill="currentColor" />{t(hero.cta_primary)}</Link>
+          <Link href="/drum-kits">{t(hero.cta_secondary).replace(/\s*→$/, "")}<ArrowRight size={18} /></Link>
+        </div>
+        <HomeSocialLinks contact={contact} />
+      </div>
+    </div>
+  </section>;
 }
