@@ -1,7 +1,6 @@
 "use client";
 
-
-import { T, LocalizedInput, LanguageSwitcher } from "@/components/LocaleProvider";
+import { T, LocalizedInput } from "@/components/LocaleProvider";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, Menu, X, Mail } from "lucide-react";
@@ -9,6 +8,7 @@ import { useState } from "react";
 import { useHoverSound } from "@/hooks/useHoverSound";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/Logo";
+import { LanguageRoller } from "./LanguageRoller";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -27,7 +27,7 @@ export function Navbar() {
 
   if (pathname.startsWith("/admin") || pathname === "/visualizer/editor") return null;
   if (pathname === "/connect") return (
-    <header className="portfolio-header sticky top-0 z-50 border-b border-white/10 bg-[#111]/95 text-white backdrop-blur-xl">
+    <header className="portfolio-header sticky top-0 z-50 border-b border-white/10 text-white">
       <nav aria-label="Portfolio" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
         <Logo href="/connect" size={36} className="text-white" />
         <div className="flex items-center gap-2 sm:gap-6">
@@ -37,7 +37,7 @@ export function Navbar() {
             <span className="max-[380px]:sr-only"><T>Contact</T></span>
           </a>
           <ThemeToggle />
-          <LanguageSwitcher />
+          <LanguageRoller />
         </div>
       </nav>
     </header>
@@ -52,7 +52,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="portfolio-header sticky top-0 z-50 border-b border-white/10 bg-[#111]/95 text-white shadow-sm backdrop-blur-xl">
+    <header className="portfolio-header sticky top-0 z-50 border-b border-white/10 text-white shadow-sm">
       <nav className="site-nav">
         <div {...hoverProps}>
           <Logo size={36} className="text-white" />
@@ -97,7 +97,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           <ThemeToggle />
-          <LanguageSwitcher />
+          <LanguageRoller />
         </div>
         <button
           className="lg:hidden p-1"

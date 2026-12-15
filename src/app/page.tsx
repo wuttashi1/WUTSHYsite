@@ -41,7 +41,7 @@ export default async function HomePage() {
     const sample = kit.tracks?.find(track => track.audio_url);
     heroItems.push({
       track: sample ? kitTrackToTrack(sample, kit) : {
-        id: kit.id, title: kit.title, coverUrl: kit.cover_url, audioUrl: "",
+        id: `kit-${kit.id}`, title: kit.title, coverUrl: kit.cover_url, audioUrl: "",
       },
       href: `/drum-kits/${kit.id}`,
       genre: kit.tags[0],

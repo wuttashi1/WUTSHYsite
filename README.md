@@ -16,7 +16,7 @@ Music producer portfolio with beats, mixing, drum kits, audio previews and conte
 - The light homepage shows a swipeable stack of featured covers. The dark homepage uses a cover backdrop and a mini player. Both use the same playback queue. The stylized waveform reflects playback position and supports seeking during a preview.
 
 - `/connect`: seven development projects, interactive Telegram/Discord-style bot previews and a stylized Spatial HandGUI demo. Previews run entirely in the browser with sample data.
-- Russian, Ukrainian, English and German UI with a persistent language selector. Portfolio switch buttons link the music and IT pages.
+- Russian, Ukrainian, English and German UI with a horizontal language roller. Hover or tap to open it. Scroll, swipe, click a code or use the arrow keys to select the language under the lens. The site remembers the choice. Portfolio switch buttons link the music and IT pages.
 - Responsive administration, translated controls, keyboard-accessible dialogs and per-language content editing.
 - Beats, drum kits and mixing portfolio pages.
 - Audio previews, individual work pages and search.

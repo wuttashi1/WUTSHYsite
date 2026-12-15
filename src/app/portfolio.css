@@ -32,8 +32,17 @@ body:has(> .portfolio-header) {
   --tag: var(--action);
   color-scheme: dark;
 }
-.portfolio-header { background: #121215f7; }
-[data-theme="dark"] .portfolio-header { background: #0c0e0efa; }
+/* Blur behind the bar without isolating the language roller's backdrop. */
+.portfolio-header::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:#121215f7;
+  -webkit-backdrop-filter:blur(24px);
+  backdrop-filter:blur(24px);
+}
+[data-theme="dark"] .portfolio-header::before { background:#0c0e0efa; }
 .site-nav, .hero-wrap, .trending, .music-wrap {
   width: min(1160px, 100% - 72px);
   margin-inline: auto;
@@ -42,7 +51,6 @@ body:has(> .portfolio-header) {
 .site-nav { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:74px; }
 .site-nav > div:first-child { min-width:0; }
 .site-nav > div:first-child span { font: 800 19px var(--font-display); letter-spacing:-.05em; }
-.site-nav select { color-scheme:dark; }
 .theme-toggle { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:#ffffff10; }
 .theme-toggle:hover { background:#ffffff25; }
 .theme-toggle:focus-visible,.hero-wave:focus-within { outline:2px solid #b897ff; outline-offset:3px; }
