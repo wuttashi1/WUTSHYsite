@@ -267,10 +267,7 @@ Interactive concept|Интерактивный концепт|Інтеракти
 Inventory|Инвентарь|Інвентар|Inventar
 Slot|Слот|Слот|Platz
 Equipment & crafting|Экипировка и крафт|Спорядження та крафт|Ausrüstung & Crafting
-Theme|Тема|Тема|Design
-Use device theme|Как на устройстве|Як на пристрої|Systemeinstellung
-Light theme|Светлая|Світла|Hell
-Dark theme|Тёмная|Темна|Dunkel
+Toggle theme|Переключить тему|Перемкнути тему|Design wechseln
 All beats|Все биты|Усі біти|Alle Beats
 WUTSHY picks|Выбор WUTSHY|Вибір WUTSHY|WUTSHY empfiehlt
 Previous cover|Предыдущая обложка|Попередня обкладинка|Vorheriges Cover

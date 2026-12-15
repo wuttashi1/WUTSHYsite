@@ -3557,29 +3557,11 @@
     "Showing the last available videos. New uploads will appear after the next successful update.",
     "Der gespeicherte Katalog wird angezeigt. Neue Videos erscheinen nach der nächsten erfolgreichen Aktualisierung."
   ],
-  "Theme": [
-    "Тема",
-    "Тема",
-    "Theme",
-    "Design"
-  ],
-  "Use device theme": [
-    "Как на устройстве",
-    "Як на пристрої",
-    "Use device theme",
-    "Systemeinstellung"
-  ],
-  "Light theme": [
-    "Светлая",
-    "Світла",
-    "Light theme",
-    "Hell"
-  ],
-  "Dark theme": [
-    "Тёмная",
-    "Темна",
-    "Dark theme",
-    "Dunkel"
+  "Toggle theme": [
+    "Переключить тему",
+    "Перемкнути тему",
+    "Toggle theme",
+    "Design wechseln"
   ],
   "All beats": [
     "Все биты",

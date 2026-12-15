@@ -9,7 +9,7 @@ import { useState } from "react";
 import { useHoverSound } from "@/hooks/useHoverSound";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/Logo";
-import { ThemePicker } from "./ThemePicker";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "/beats", label: "Beats" },
@@ -36,7 +36,7 @@ export function Navbar() {
             <Mail size={18} aria-hidden className="min-[380px]:hidden" />
             <span className="max-[380px]:sr-only"><T>Contact</T></span>
           </a>
-          <ThemePicker />
+          <ThemeToggle />
           <LanguageSwitcher />
         </div>
       </nav>
@@ -96,7 +96,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          <ThemePicker />
+          <ThemeToggle />
           <LanguageSwitcher />
         </div>
         <button

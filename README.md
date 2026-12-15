@@ -12,7 +12,7 @@ Music producer portfolio with beats, mixing, drum kits, audio previews and conte
 
 ## Features
 
-- The public portfolio follows the device color scheme on first visit. The header theme menu saves an explicit light or dark choice in local storage under `wutshy-theme`. Select the device setting to resume automatic switching.
+- The public portfolio follows the device color scheme on first visit. Clicking the moon or sun in the header switches between light and dark immediately and saves the choice in local storage under `wutshy-theme`.
 - The light homepage shows a swipeable stack of featured covers. The dark homepage uses a cover backdrop and a mini player. Both use the same playback queue. The stylized waveform reflects playback position and supports seeking during a preview.
 
 - `/connect`: seven development projects, interactive Telegram/Discord-style bot previews and a stylized Spatial HandGUI demo. Previews run entirely in the browser with sample data.
