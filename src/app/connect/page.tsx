@@ -5,7 +5,8 @@ import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, Github, Code2, Layers3, AudioLines } from "lucide-react";
 import { Reveal } from "@/components/anim/Reveal";
 import { BackgroundBlobs } from "@/components/anim/BackgroundBlobs";
-import { projects } from "@/lib/projects";
+import { projects, recentProjects } from "@/lib/projects";
+import { RecentProjects } from "@/components/RecentProjects";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { showcase } from "@/lib/showcase";
 
@@ -44,7 +45,8 @@ export default function ConnectPage() {
         </div>
       </section>
       <section id="projects" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 md:px-6">
-        <Reveal className="mb-9 flex items-end justify-between gap-4"><div><p className="eyebrow"><T>01 / SELECTED WORK</T></p><h2 className="mt-3 text-4xl font-bold tracking-tight"><T>Из идеи в проект.</T></h2></div><span className="font-mono text-sm text-black/35">/{String(projects.length + showcase.length).padStart(2, "0")}</span></Reveal>
+        <Reveal className="mb-9 flex items-end justify-between gap-4"><div><p className="eyebrow"><T>01 / SELECTED WORK</T></p><h2 className="mt-3 text-4xl font-bold tracking-tight"><T>Из идеи в проект.</T></h2></div><span className="font-mono text-sm text-black/35">/{String(projects.length + showcase.length + recentProjects.length).padStart(2, "0")}</span></Reveal>
+        <RecentProjects />
         <ProjectShowcase />
         <div className="mt-12" />
         {projects.map((project, index) => (

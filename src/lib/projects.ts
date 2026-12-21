@@ -11,3 +11,11 @@ export const projects = [
 ];
 
 export const musicPortfolioUrl = "/";
+
+export const recentProjects = [
+  { title: "Frostline", repo: "Frostline", platform: "NeoForge 1.21.1", description: "Guide a train through an endless winter. A compass points to the first station while the radio relays expedition updates to Discord.", hasRelease: true },
+  { title: "MOBBOUND", repo: "MOBBOUND", platform: "Paper 26.2", description: "Take control of a mob and see the world through its eyes, all from a vanilla client.", hasRelease: true },
+  { title: "Hardcore World Cycle", repo: "hardcore-world-cycle", platform: "Fabric 26.2", description: "Everyone shares a pool of lives. When the last one runs out, the server archives the world and starts a new run.", hasRelease: true },
+  { title: "WARDEN", repo: "wutshy-warden", platform: "Telegram × Crafty", description: "Monitor game servers in Telegram, follow live logs and grant temporary access to individual servers.", hasRelease: false },
+  { title: "WUTSHY Assistant", repo: "wutshy-assistant", platform: "Telegram Business", description: "Personal notes, scheduled tasks and reply drafts for Telegram Business. Each customer chat has its own context.", hasRelease: false },
+];

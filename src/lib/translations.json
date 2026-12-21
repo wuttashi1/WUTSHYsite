@@ -3616,5 +3616,53 @@
     "Від трепу до нью-джазу.",
     "From trap to new jazz.",
     "Von Trap bis New Jazz."
+  ],
+  "Recent projects": [
+    "Новые проекты",
+    "Нові проєкти",
+    "Recent projects",
+    "Neue Projekte"
+  ],
+  "Case study on GitHub": [
+    "Обзор на GitHub",
+    "Огляд на GitHub",
+    "Case study on GitHub",
+    "Projektbericht auf GitHub"
+  ],
+  "Releases": [
+    "Релизы",
+    "Релізи",
+    "Releases",
+    "Releases"
+  ],
+  "Guide a train through an endless winter. A compass points to the first station while the radio relays expedition updates to Discord.": [
+    "Команда ведёт поезд сквозь вечную зиму. Компас указывает путь к первой станции, а радиосвязь передаёт события экспедиции в Discord.",
+    "Команда веде потяг крізь вічну зиму. Компас вказує шлях до першої станції, а радіозв’язок передає події експедиції в Discord.",
+    "Guide a train through an endless winter. A compass points to the first station while the radio relays expedition updates to Discord.",
+    "Ein Zug im ewigen Winter. Der Kompass weist den Weg zum ersten Bahnhof und der Funk überträgt Ereignisse der Expedition an Discord."
+  ],
+  "Take control of a mob and see the world through its eyes, all from a vanilla client.": [
+    "Вселяйся в мобов и управляй ими от первого лица. Для игры достаточно обычного клиента.",
+    "Вселяйся в мобів і керуй ними від першої особи. Для гри достатньо звичайного клієнта.",
+    "Take control of a mob and see the world through its eyes, all from a vanilla client.",
+    "Steuere einen Mob aus der Ich-Perspektive. Dazu reicht der normale Minecraft-Client."
+  ],
+  "Everyone shares a pool of lives. When the last one runs out, the server archives the world and starts a new run.": [
+    "У команды общий запас жизней. Когда он иссякнет, сервер сохранит мир и начнёт новый цикл.",
+    "У команди спільний запас життів. Коли він вичерпається, сервер збереже світ і почне новий цикл.",
+    "Everyone shares a pool of lives. When the last one runs out, the server archives the world and starts a new run.",
+    "Alle teilen sich einen Vorrat an Leben. Nach dem letzten Leben sichert der Server die Welt und startet eine neue Runde."
+  ],
+  "Monitor game servers in Telegram, follow live logs and grant temporary access to individual servers.": [
+    "Следи за игровыми серверами из Telegram, читай журнал и выдавай временный доступ к отдельным серверам.",
+    "Стеж за ігровими серверами з Telegram, читай журнал і надавай тимчасовий доступ до окремих серверів.",
+    "Monitor game servers in Telegram, follow live logs and grant temporary access to individual servers.",
+    "Überwache Spielserver in Telegram, lies Live-Protokolle und vergib zeitlich begrenzte Zugriffsrechte pro Server."
+  ],
+  "Personal notes, scheduled tasks and reply drafts for Telegram Business. Each customer chat has its own context.": [
+    "Личные заметки, задачи по расписанию и черновики для Telegram Business. У каждого рабочего чата свой контекст.",
+    "Особисті нотатки, завдання за розкладом і чернетки для Telegram Business. Кожен робочий чат має власний контекст.",
+    "Personal notes, scheduled tasks and reply drafts for Telegram Business. Each customer chat has its own context.",
+    "Persönliche Notizen, geplante Aufgaben und Antwortentwürfe für Telegram Business. Jeder Kundenchat hat seinen eigenen Kontext."
   ]
 }
