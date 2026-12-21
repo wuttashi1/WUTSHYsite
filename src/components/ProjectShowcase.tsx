@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, RotateCcw, Send, CheckCheck, ChevronRight, Volume2, MicOff } from "lucide-react";
+import { ArrowUpRight, RotateCcw, Send, CheckCheck, Utensils, Dumbbell, Gamepad2, Headphones, Sparkles, Box, Volume2, MicOff } from "lucide-react";
 import { showcase, demoFlows, type DemoId } from "@/lib/showcase";
 import { T, useLocale } from "./LocaleProvider";
 
@@ -42,7 +42,7 @@ function ChatDemo({ id }: { id: Exclude<DemoId, "spatial"> }) {
       <button onClick={reset} aria-label={t("Restart demo")} title={t("Restart demo")} className="rounded-full p-2 text-black/45 transition-colors hover:bg-black/5"><RotateCcw size={16} /></button>
     </div>
     {id === "voice" && <div className="flex gap-3 bg-[#292b33] px-5 py-2 text-[10px] text-white/70">{muted ? <MicOff size={14} /> : <Volume2 size={14} />} Studio · WUTSHY, Alex, Sam</div>}
-    <div ref={log} role="log" aria-live="polite" aria-label={t("Demo conversation")} className="chat-log h-[340px] overflow-y-auto p-4 sm:p-5">
+    <div ref={log} role="log" aria-live="polite" aria-label={t("Demo conversation")} className="chat-log h-[230px] overflow-y-auto p-4 sm:p-5">
       {messages.map((message, index) => <div key={index} className={`chat-bubble ${message.user ? "chat-outgoing" : ""}`}><p className="whitespace-pre-line text-[13px] leading-6">{t(message.text)}</p><div aria-hidden="true" className="mt-1 flex items-center justify-end gap-1 text-[9px] opacity-40">12:{String(index).padStart(2, "0")} {message.user && <CheckCheck size={12} />}</div></div>)}
       {pending && <div className="chat-bubble w-fit text-xs" role="status">{t("typing…")}</div>}
     </div>
@@ -71,6 +71,8 @@ function SpatialDemo() {
   </div>;
 }
 
+const icons = { food: Utensils, fitness: Dumbbell, dota: Gamepad2, voice: Headphones, anime: Sparkles, spatial: Box };
+
 export function ProjectShowcase() {
   const [active, setActive] = useState<DemoId>("food");
   const [mode, setMode] = useState<"screenshots" | "demo">("screenshots");
@@ -78,13 +80,47 @@ export function ProjectShowcase() {
   const { t } = useLocale();
   const project = showcase.find(project => project.id === active)!;
   const shot = project.screenshots?.[screenshotIndex];
+  function select(id: DemoId) {
+    setActive(id);
+    setScreenshotIndex(0);
+    setMode("screenshots");
+  }
+
   return <div>
-    <div className="mb-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6" role="tablist" aria-label={t("Projects")}>{showcase.map((item, index) => <button key={item.id} role="tab" tabIndex={item.id === active ? 0 : -1} onKeyDown={event => { const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0; if (!delta) return; event.preventDefault(); const next = showcase[(index + delta + showcase.length) % showcase.length]; setActive(next.id); setScreenshotIndex(0); setMode("screenshots"); document.getElementById(`tab-${next.id}`)?.focus(); }} aria-selected={item.id === active} aria-controls="project-preview" id={`tab-${item.id}`} onClick={() => { setActive(item.id); setScreenshotIndex(0); setMode("screenshots"); }} className={`rounded-2xl border p-4 text-left transition-all ${item.id === active ? "border-black bg-black text-white shadow-lg" : "border-black/8 bg-white hover:-translate-y-1 hover:border-black/20"}`}><span className="mb-4 block text-xl">{item.icon}</span><span className="block text-xs font-semibold">{item.title}</span><span className={`mt-1 block text-[9px] ${item.id === active ? "text-white/45" : "text-black/40"}`}>{item.platform}</span></button>)}</div>
-    <div id="project-preview" role="tabpanel" aria-labelledby={`tab-${active}`} className="grid items-center gap-10 rounded-[2rem] border border-black/8 bg-white p-5 sm:p-8 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:p-12">
-      <div><p className="eyebrow">{project.platform} / <T>PROJECT PREVIEW</T></p><h3 className="mt-5 text-4xl font-bold tracking-[-.04em] sm:text-5xl">{project.title}</h3><p className="mt-5 max-w-md text-base leading-7 text-black/55"><T>{project.description}</T></p><div className="mt-6 flex flex-wrap gap-2">{project.tags.map(tag => <span key={tag} className="rounded-full bg-black/5 px-3 py-1.5 text-[11px] text-black/55">{tag}</span>)}</div><a href={`https://github.com/wuttashi1/${project.repo}`} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 border-b border-black pb-1 text-sm font-medium"><T>View project</T><ArrowUpRight size={16} /></a><div className="mt-10 max-w-sm rounded-2xl bg-[#f7f7fa] p-5"><p className="flex items-center gap-2 text-xs font-semibold"><ChevronRight size={14} /><T>Try it right here</T></p><p className="mt-2 text-xs leading-6 text-black/45"><T>This is a scripted preview with sample data. Actions stay in your browser; no messages are sent to Telegram or Discord.</T></p></div></div>
+    <div className="demo-tabs" role="tablist" aria-label={t("Projects")}>
+      {showcase.map((item, index) => {
+        const Icon = icons[item.id];
+        return (
+          <button key={item.id} role="tab" tabIndex={item.id === active ? 0 : -1}
+            onKeyDown={event => {
+              const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+              if (!delta) return;
+              event.preventDefault();
+              const next = showcase[(index + delta + showcase.length) % showcase.length];
+              select(next.id);
+              document.getElementById(`tab-${next.id}`)?.focus();
+            }}
+            aria-selected={item.id === active} aria-controls="project-preview" id={`tab-${item.id}`}
+            onClick={() => select(item.id)}>
+            <Icon size={16} aria-hidden />{item.title}
+          </button>
+        );
+      })}
+    </div>
+    <div id="project-preview" role="tabpanel" aria-labelledby={`tab-${active}`} className="demo-panel">
+      <div className="studio-copy">
+        <p className="hero-tag">{project.platform}</p>
+        <h3 className="text-4xl font-bold tracking-tight sm:text-5xl">{project.title}</h3>
+        <p><T>{project.description}</T></p>
+        <div className="tech-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+        <div className="hero-actions">
+          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"><Send size={16} /><T>Open in Telegram</T></a>}
+          <a href={`https://github.com/wuttashi1/${project.repo}`} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16} /></a>
+        </div>
+        {(!shot || mode === "demo") && <small><T>This demo uses sample data. All actions stay in your browser.</T></small>}
+      </div>
       <div className="mx-auto w-full min-w-0 max-w-xl">
-        {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="portfolio-button mb-5 w-full bg-[#229ed9] text-white"><Send size={15} /><T>Open the real bot</T><ArrowUpRight size={15} /></a>}
-        {project.screenshots?.length ? <div className="mb-4 flex gap-2"><button onClick={() => setMode("screenshots")} aria-pressed={mode === "screenshots"} className={`rounded-full px-4 py-2 text-xs ${mode === "screenshots" ? "bg-black text-white" : "bg-black/5"}`}><T>Real screenshots</T></button><button onClick={() => setMode("demo")} aria-pressed={mode === "demo"} className={`rounded-full px-4 py-2 text-xs ${mode === "demo" ? "bg-black text-white" : "bg-black/5"}`}><T>Interactive demo</T></button></div> : null}
+        {project.screenshots?.length ? <div className="mb-4 flex flex-wrap gap-2"><button onClick={() => setMode("screenshots")} aria-pressed={mode === "screenshots"} className={`rounded-full px-4 py-2 text-xs ${mode === "screenshots" ? "bg-black text-white" : "bg-black/5"}`}><T>Real screenshots</T></button><button onClick={() => setMode("demo")} aria-pressed={mode === "demo"} className={`rounded-full px-4 py-2 text-xs ${mode === "demo" ? "bg-black text-white" : "bg-black/5"}`}><T>Interactive demo</T></button></div> : null}
         {shot && mode === "screenshots" ? <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#151518]">
           <a href={shot.url} target="_blank" rel="noopener noreferrer" className="relative block aspect-[4/3]" aria-label={`${t("Open screenshot")}: ${shot.caption}`}><Image src={shot.url} alt={shot.caption} fill sizes="(max-width: 1024px) 90vw, 550px" className="object-contain" /></a>
           <div className="border-t border-white/10 p-4"><p className="text-[10px] text-white/50"><T>Original screenshot from the project repository</T></p><div className="mt-3 flex flex-wrap gap-2">{project.screenshots?.map((image, index) => <button key={image.url} onClick={() => setScreenshotIndex(index)} aria-pressed={index === screenshotIndex} className={`rounded-lg px-3 py-2 text-[10px] ${index === screenshotIndex ? "bg-lime-200 text-black" : "bg-white/10 text-white/65"}`}>{image.caption}</button>)}</div></div>

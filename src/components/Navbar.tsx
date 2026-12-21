@@ -28,13 +28,18 @@ export function Navbar() {
   if (pathname.startsWith("/admin") || pathname === "/visualizer/editor") return null;
   if (pathname === "/connect") return (
     <header className="portfolio-header sticky top-0 z-50 border-b border-white/10 text-white">
-      <nav aria-label="Portfolio" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-        <Logo href="/connect" size={36} className="text-white" />
-        <div className="flex items-center gap-2 sm:gap-6">
-          <a href="#projects" className="hidden text-xs text-white/85 hover:text-white sm:block"><T>Projects</T></a>
-          <a href="#contact" className="text-xs text-white/70 hover:text-white">
-            <Mail size={18} aria-hidden className="min-[380px]:hidden" />
-            <span className="max-[380px]:sr-only"><T>Contact</T></span>
+      <nav aria-label="Portfolio" className="site-nav">
+        <div><Logo href="/connect" size={36} className="text-white" /></div>
+        <div className="hidden items-center gap-8 text-sm text-white/85 md:flex">
+          <a href="#projects" className="hover:text-white"><T>Projects</T></a>
+          <a href="#cases" className="hover:text-white"><T>Case studies</T></a>
+          <a href="#demos" className="hover:text-white"><T>Demos</T></a>
+          <Link href="/" className="hover:text-white"><T>Music</T></Link>
+        </div>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <a href="#contact" className="text-sm text-white/85 hover:text-white">
+            <Mail size={18} aria-hidden className="sm:hidden" />
+            <span className="max-sm:sr-only"><T>Contact</T></span>
           </a>
           <ThemeToggle />
           <LanguageRoller />

@@ -3664,5 +3664,107 @@
     "Особисті нотатки, завдання за розкладом і чернетки для Telegram Business. Кожен робочий чат має власний контекст.",
     "Personal notes, scheduled tasks and reply drafts for Telegram Business. Each customer chat has its own context.",
     "Persönliche Notizen, geplante Aufgaben und Antwortentwürfe für Telegram Business. Jeder Kundenchat hat seinen eigenen Kontext."
+  ],
+  "Mods, bots": [
+    "Моды, боты",
+    "Моди, боти",
+    "Mods, bots",
+    "Mods, Bots"
+  ],
+  "& websites.": [
+    "и сайты.",
+    "й сайти.",
+    "& websites.",
+    "& Websites."
+  ],
+  "My projects for Minecraft, Telegram and Discord. Download a mod or try a bot right here.": [
+    "Мои проекты для Minecraft, Telegram и Discord. Скачай моды или попробуй ботов прямо на странице.",
+    "Мої проєкти для Minecraft, Telegram і Discord. Завантаж моди або спробуй ботів просто на сторінці.",
+    "My projects for Minecraft, Telegram and Discord. Download a mod or try a bot right here.",
+    "Meine Projekte für Minecraft, Telegram und Discord. Lade eine Mod herunter oder teste hier einen Bot."
+  ],
+  "Demos": [
+    "Демо",
+    "Демо",
+    "Demos",
+    "Demos"
+  ],
+  "Music": [
+    "Музыка",
+    "Музика",
+    "Music",
+    "Musik"
+  ],
+  "Case studies": [
+    "Обзоры",
+    "Огляди",
+    "Case studies",
+    "Einblicke"
+  ],
+  "Mods & plugins": [
+    "Моды и плагины",
+    "Моди й плагіни",
+    "Mods & plugins",
+    "Mods & Plugins"
+  ],
+  "Download": [
+    "Скачать",
+    "Завантажити",
+    "Download",
+    "Download"
+  ],
+  "Telegram projects": [
+    "Проекты в Telegram",
+    "Проєкти в Telegram",
+    "Telegram projects",
+    "Telegram-Projekte"
+  ],
+  "Try it in your browser": [
+    "Попробуй в браузере",
+    "Спробуй у браузері",
+    "Try it in your browser",
+    "Im Browser ausprobieren"
+  ],
+  "This demo uses sample data. All actions stay in your browser.": [
+    "Демо работает на примерах. Все действия остаются в браузере.",
+    "Демо працює на прикладах. Усі дії залишаються в браузері.",
+    "This demo uses sample data. All actions stay in your browser.",
+    "Diese Demo nutzt Beispieldaten. Alle Aktionen bleiben im Browser."
+  ],
+  "Open in Telegram": [
+    "Открыть в Telegram",
+    "Відкрити в Telegram",
+    "Open in Telegram",
+    "In Telegram öffnen"
+  ],
+  "Music portfolio": [
+    "Музыкальное портфолио",
+    "Музичне портфоліо",
+    "Music portfolio",
+    "Musikportfolio"
+  ],
+  "Have a project in mind?": [
+    "Обсудим проект?",
+    "Обговоримо проєкт?",
+    "Have a project in mind?",
+    "Ein Projekt im Kopf?"
+  ],
+  "Tell me what you want to build and who it’s for. Reach out directly or leave a message here.": [
+    "Расскажи, что хочешь сделать и для кого. Можно написать мне напрямую или оставить сообщение здесь.",
+    "Розкажи, що хочеш зробити й для кого. Напиши мені напряму або залиш повідомлення тут.",
+    "Tell me what you want to build and who it’s for. Reach out directly or leave a message here.",
+    "Erzähl mir, was du für wen entwickeln willst. Schreib mir direkt oder hinterlasse hier eine Nachricht."
+  ],
+  "Visit site": [
+    "На главную",
+    "На головну",
+    "Visit site",
+    "Zur Website"
+  ],
+  "All on GitHub": [
+    "Все на GitHub",
+    "Усі на GitHub",
+    "All on GitHub",
+    "Alle auf GitHub"
   ]
 }
