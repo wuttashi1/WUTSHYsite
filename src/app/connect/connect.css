@@ -17,7 +17,7 @@
 [data-theme=dark] .connect-page .hero-copy h1 { font:700 clamp(42px,5.25vw,67px)/1.04 var(--font-tight); }
 [data-theme=dark] .connect-page .hero-phrases span { background-image:linear-gradient(105deg,#c0fa62,#7af1d5); }
 
-.it-grid { display:grid; gap:var(--grid-gap); grid-template-columns:repeat(3,minmax(0,1fr)); }
+.it-grid { display:grid; gap:var(--grid-gap); grid-template-columns:repeat(2,minmax(0,1fr)); }
 .it-card {
   display:flex;
   flex-direction:column;
