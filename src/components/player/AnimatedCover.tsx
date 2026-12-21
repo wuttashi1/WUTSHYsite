@@ -2,7 +2,7 @@
 
 
 import { T } from "@/components/LocaleProvider";
-import Image from "next/image";
+import { CoverImage } from "@/components/CoverImage";
 import { usePlayer } from "@/context/PlayerContext";
 import { isVideo } from "@/lib/data";
 import { useEffect, useRef } from "react";
@@ -48,10 +48,9 @@ export function AnimatedCover({
   return (
     <div className={`relative overflow-hidden ${rounded} ${className}`}>
       {coverUrl ? (
-        <Image
+        <CoverImage
           src={coverUrl}
           alt={alt}
-          fill
           sizes={sizes}
           className={`object-cover transition-opacity duration-500 ${
             active && hasVideo ? "opacity-0" : "opacity-100"
@@ -69,6 +68,7 @@ export function AnimatedCover({
         <video
           ref={videoRef}
           src={coverVideoUrl!}
+          preload="none"
           muted
           loop
           playsInline

@@ -13,6 +13,8 @@
 
 # next.js
 /.next/
+/.cover-index.json
+/public/cover-cache/
 /out/
 
 # production

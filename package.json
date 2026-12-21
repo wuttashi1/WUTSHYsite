@@ -6,7 +6,7 @@
     "dev": "concurrently -n site,bot -c blue,magenta \"next dev\" \"node scripts/telegram-bot.mjs\"",
     "dev:site": "next dev",
     "dev:bot": "node scripts/telegram-bot.mjs",
-    "build": "next build",
+    "build": "node scripts/prepare-covers.mjs && next build",
     "start": "concurrently -n site,bot -c blue,magenta \"next start\" \"node scripts/telegram-bot.mjs\"",
     "start:site": "next start",
     "lint": "eslint src",
@@ -44,6 +44,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^9.28.0",
     "eslint-config-next": "^15.3.3",
+    "sharp": "0.35.5",
     "tailwindcss": "^4.1.8",
     "tsx": "^4.23.15",
     "typescript": "^5.8.3"

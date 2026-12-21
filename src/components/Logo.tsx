@@ -17,7 +17,7 @@ export function Logo({ size = 32, showText = true, className = "", href = "/" }:
       className={`flex items-center gap-2.5 ${className}`}
     >
       <Image
-        src="/logo.png"
+        src="/logo-112.webp"
         alt="WUTSHY"
         width={size}
         height={size}

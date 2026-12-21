@@ -9,7 +9,7 @@ import { Play, Pause } from "lucide-react";
 import { usePlayer } from "@/context/PlayerContext";
 import { workToTrack, formatDuration } from "@/lib/data";
 import { useHoverSound } from "@/hooks/useHoverSound";
-import Image from "next/image";
+import { CoverImage } from "@/components/CoverImage";
 
 type Mode = "before" | "after";
 
@@ -59,10 +59,9 @@ export function MixBeforeAfter({ work, queue, index = 0 }: { work: Work; queue: 
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         {work.cover_url ? (
-          <Image
+          <CoverImage
             src={work.cover_url}
             alt={work.title}
-            fill
             sizes="(max-width: 700px) 100vw, (max-width: 1023px) 50vw, 390px"
             className="object-cover transition-all duration-500"
             style={{ filter: rawFilter }}

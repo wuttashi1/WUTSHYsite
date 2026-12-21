@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   description:
     "Portfolio of WUTSHY — beats, mixing, drum kits. Explore my work and sounds.",
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/icon-180.png",
+    apple: "/icon-180.png",
   },
 };
 

@@ -43,7 +43,10 @@ export function FileUpload({
 
     const { error } = await supabase.storage
       .from("media")
-      .upload(path, file, { upsert: true });
+      .upload(path, file, {
+        upsert: true,
+        ...(folder === "covers" ? { cacheControl: "31536000" } : {}),
+      });
 
     if (error) {
       alert("Upload failed: " + error.message);

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { CoverImage } from "@/components/CoverImage";
 import { ArrowRight } from "lucide-react";
 import { Work } from "@/types";
 import { workToTrack } from "@/lib/data";
@@ -22,7 +22,7 @@ export function TrendingCarousel({ items }: { items: Work[] }) {
       {items.map(work => <article key={work.id}>
         <Link href={`/beats/${work.id}`}>
           <div className="trend-art">
-            {work.cover_url ? <Image src={work.cover_url} alt="" fill sizes="64px" className="object-cover" /> : "W"}
+            {work.cover_url ? <CoverImage src={work.cover_url} alt="" sizes="64px" className="object-cover" /> : "W"}
           </div>
           <div className="min-w-0">
             <h3 className="truncate">{work.title}</h3>

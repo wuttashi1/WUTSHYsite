@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { Play, Pause, SkipBack, SkipForward, Volume2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { formatDuration, isVideo } from "@/lib/data";
-import Image from "next/image";
+import { CoverImage } from "@/components/CoverImage";
 import { useRef, useEffect } from "react";
 
 export function PlayerBar() {
@@ -75,7 +75,7 @@ export function PlayerBar() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={current.coverVideoUrl} alt="" className="h-full w-full object-cover" />
                 ) : current.coverUrl ? (
-                  <Image sizes="44px" src={current.coverUrl} alt={current.title} fill className="object-cover" />
+                  <CoverImage sizes="44px" src={current.coverUrl} alt={current.title} className="object-cover" />
                 ) : (
                   <div className="flex h-full items-center justify-center text-sm font-bold text-white/20"><T>
                     W

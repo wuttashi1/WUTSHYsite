@@ -51,7 +51,7 @@ export function AdminSidebar() {
     <aside className="z-40 flex w-full flex-col border-r border-white/10 bg-[#111114] text-white md:fixed md:left-0 md:top-0 md:h-screen md:w-60">
       <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
         <Image
-          src="/logo.png"
+          src="/logo-112.webp"
           alt="WUTSHY"
           width={32}
           height={32}

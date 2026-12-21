@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { CoverImage } from "@/components/CoverImage";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -27,7 +27,7 @@ interface Props {
 
 function Cover({ track, sizes, priority = false }: { track: PlayerTrack; sizes: string; priority?: boolean }) {
   return track.coverUrl
-    ? <Image alt="" src={track.coverUrl} fill sizes={sizes} priority={priority} className="object-cover" />
+    ? <CoverImage alt="" src={track.coverUrl} sizes={sizes} priority={priority} className="object-cover" />
     : <span className="cover-fallback" aria-hidden>W</span>;
 }
 
